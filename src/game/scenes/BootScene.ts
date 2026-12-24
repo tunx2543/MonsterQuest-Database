@@ -15,6 +15,7 @@ export class BootScene extends Phaser.Scene {
     this.load.json("encounters", DB + "encounters.json");
     this.load.json("characters", DB + "characters.json");
     this.load.json("npcs", DB + "npcs.json");
+    this.load.json("monsterEcology", DB + "monster_ecology.json");
 
     // Real pixel-art files belong here. No placeholder graphics are generated in code.
     this.load.spritesheet("player", "/assets/sprites/player.png", { frameWidth: 32, frameHeight: 32 });
@@ -38,7 +39,8 @@ export class BootScene extends Phaser.Scene {
     const encounters = this.cache.json.get("encounters") as unknown[];
     const characters = this.cache.json.get("characters") as unknown[];
     const npcs = this.cache.json.get("npcs") as unknown[];
-    this.registry.set("database", { monsters, elements, skills, evolutions, regions, locations, encounters, characters, npcs });
+    const monsterEcology = this.cache.json.get("monsterEcology") as unknown[];
+    this.registry.set("database", { monsters, elements, skills, evolutions, regions, locations, encounters, characters, npcs, monsterEcology });
     if (!this.textures.exists("player") || !this.cache.tilemap.exists("world-map")) return;
     this.scene.start("WorldScene");
   }
