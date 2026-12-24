@@ -19,7 +19,7 @@ game.events.on("assets-error", (message: string) => {
 game.events.on("save-status", (message: string) => {
   if (saveStatus) saveStatus.textContent = message;
 });
-game.events.on("dialogue-show", (name: string, message: string, role: string) => {
+game.events.on("dialogue-show", (name: string, message: string) => {
   if (dialogueName) dialogueName.textContent = name;
   if (dialogueText) dialogueText.textContent = message;
   dialoguePanel?.classList.add("is-visible");
@@ -47,7 +47,7 @@ directionButtons.forEach((button) => {
   button.addEventListener("pointerdown", start);
   button.addEventListener("pointerup", stop);
   button.addEventListener("pointercancel", stop);
-  button.addEventListener("lostpointercapture", (event) => {
+  button.addEventListener("lostpointercapture", () => {
     game.events.emit("move-stop", direction);
   });
 });
