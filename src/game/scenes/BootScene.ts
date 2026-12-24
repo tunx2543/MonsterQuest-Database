@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 
 const DB = "https://raw.githubusercontent.com/tunx2543/MonsterQuest-Database/main/database/";
+const ASSETS = `${import.meta.env.BASE_URL}assets/`;
 
 export class BootScene extends Phaser.Scene {
   constructor() { super("BootScene"); }
@@ -17,14 +18,17 @@ export class BootScene extends Phaser.Scene {
     this.load.json("npcs", DB + "npcs.json");
     this.load.json("monsterEcology", DB + "monster_ecology.json");
 
-    // Real pixel-art files belong here. No placeholder graphics are generated in code.
-    this.load.spritesheet("player", "/assets/sprites/player.png", { frameWidth: 32, frameHeight: 32 });
-    this.load.image("world-tiles", "/assets/tilesets/verdant-meadow.png");
-    this.load.tilemapTiledJSON("world-map", "/assets/maps/verdant-meadow.json");
+    // Load only original, licensed PNG/Tiled files. Never synthesize replacement art.
+    this.load.spritesheet("player", ASSETS + "sprites/player.png", { frameWidth: 32, frameHeight: 32 });
+    this.load.image("world-tiles", ASSETS + "tilesets/verdant-meadow.png");
+    this.load.tilemapTiledJSON("world-map", ASSETS + "maps/verdant-meadow.json");
 
     this.load.on("loaderror", (file: Phaser.Loader.File) => {
       if (["player", "world-tiles", "world-map"].includes(file.key)) {
-        this.game.events.emit("assets-error", "ยังขาดไฟล์ภาพฉากและตัวละครจริงในโฟลเดอร์ public/assets — ระบบจะไม่ใช้ภาพวาดจากโค้ดแทน");
+        this.game.events.emit(
+          "assets-error",
+          "ยังไม่สามารถเข้าโลกเกมได้: ต้องนำเข้าไฟล์ PNG ตัวละคร, tileset และแผนที่ Tiled จริงใน public/assets ก่อน (ไม่มีภาพ placeholder หรือภาพวาดจากโค้ด)"
+        );
       }
     });
   }
