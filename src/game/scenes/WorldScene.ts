@@ -9,7 +9,10 @@ export class WorldScene extends Phaser.Scene {
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private obstacles?: Phaser.Tilemaps.TilemapLayer;
   private held = new Set<Direction>();
-  private moveCooldown = 0;
+  private facing: Direction = "down";
+  private saveTimer = 0;
+  private lastSavedX = -1;
+  private lastSavedY = -1;
 
   constructor() { super("WorldScene"); }
 
@@ -18,7 +21,6 @@ export class WorldScene extends Phaser.Scene {
     const tiles = map.addTilesetImage("punyworld-overworld", "world-tiles");
     if (!tiles) throw new Error("Tileset 'punyworld-overworld' is missing from the map.");
 
-    // Support both the project's named layers and the original Puny World sample-map layers.
     const ground = map.createLayer("Ground", tiles, 0, 0)
       ?? map.createLayer("Tile Layer 1", tiles, 0, 0);
     const objects = map.createLayer("Objects", tiles, 0, 0)
@@ -39,13 +41,14 @@ export class WorldScene extends Phaser.Scene {
     this.player = this.physics.add.sprite(spawn.x, spawn.y, "player", 0);
     this.player.setSize(18, 14).setOffset(7, 16);
     this.player.setDepth(10);
+    this.player.setCollideWorldBounds(true);
     if (this.obstacles) this.physics.add.collider(this.player, this.obstacles);
 
-    // Original sample maps use generic Tiled layer names; render their third layer above the player.
     const above = map.createLayer("Above_Player", tiles, 0, 0)
       ?? map.createLayer("Tile Layer 3", tiles, 0, 0);
     if (above) above.setDepth(20);
 
+    this.createPlayerAnimations();
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
     this.cameras.main.setZoom(2);
@@ -70,12 +73,46 @@ export class WorldScene extends Phaser.Scene {
     this.game.events.emit("save-status", "เข้าสู่ Verdant Village แล้ว");
   }
 
+  private createPlayerAnimations() {
+    // Puny Characters uses a 4-column, 4-direction sprite sheet.
+    const rows: Record<Direction, number> = { down: 0, left: 1, right: 2, up: 3 };
+    for (const direction of Object.keys(rows) as Direction[]) {
+      const start = rows[direction] * 4;
+      this.anims.create({
+        key: `walk-${direction}`,
+        frames: this.anims.generateFrameNumbers("player", { start, end: start + 3 }),
+        frameRate: 9,
+        repeat: -1,
+      });
+    }
+  }
+
   update(_time: number, delta: number) {
-    this.moveCooldown = Math.max(0, this.moveCooldown - delta);
-    if (this.moveCooldown > 0) return;
     const direction = this.currentDirection();
-    if (!direction) return;
-    this.moveOneTile(direction);
+    const speed = 92;
+    let vx = 0;
+    let vy = 0;
+
+    if (direction) {
+      this.facing = direction;
+      if (direction === "up") vy = -speed;
+      if (direction === "down") vy = speed;
+      if (direction === "left") vx = -speed;
+      if (direction === "right") vx = speed;
+      this.player.anims.play(`walk-${direction}`, true);
+    } else {
+      this.player.anims.stop();
+      const idleStart = ({ down: 0, left: 4, right: 8, up: 12 } as Record<Direction, number>)[this.facing];
+      this.player.setFrame(idleStart);
+    }
+
+    // Continuous velocity-based movement replaces the old 16px teleport/step timer.
+    this.player.setVelocity(vx, vy);
+    this.saveTimer += delta;
+    if (this.saveTimer >= 500) {
+      this.saveTimer = 0;
+      this.savePosition();
+    }
   }
 
   private currentDirection(): Direction | null {
@@ -86,33 +123,6 @@ export class WorldScene extends Phaser.Scene {
     return null;
   }
 
-  private moveOneTile(direction: Direction) {
-    const vectors: Record<Direction, { x: number; y: number; frame: number }> = {
-      down: { x: 0, y: 16, frame: 0 }, left: { x: -16, y: 0, frame: 4 },
-      right: { x: 16, y: 0, frame: 8 }, up: { x: 0, y: -16, frame: 12 },
-    };
-    const vector = vectors[direction];
-    this.player.setFrame(vector.frame);
-    const nextX = this.player.x + vector.x;
-    const nextY = this.player.y + vector.y;
-
-    const samples = [
-      [nextX - 7, nextY - 5], [nextX + 7, nextY - 5],
-      [nextX - 7, nextY + 5], [nextX + 7, nextY + 5],
-    ];
-    const blockedByTile = samples.some(([x, y]) =>
-      this.obstacles?.getTileAtWorldXY(x, y, true)?.collides === true
-    );
-    const blockedByBody = this.physics.overlapRect(nextX - 7, nextY - 5, 14, 10, true, true)
-      .some((body) => body.gameObject !== this.player);
-
-    if (!blockedByTile && !blockedByBody) {
-      this.player.setPosition(nextX, nextY);
-      this.savePosition();
-    }
-    this.moveCooldown = 135;
-  }
-
   private onMoveStart(direction: Direction) { this.held.add(direction); }
   private onMoveStop(direction: Direction) { this.held.delete(direction); }
   private interact() { this.game.events.emit("save-status", "ไม่มีสิ่งที่โต้ตอบได้ใกล้ตัว"); }
@@ -120,10 +130,16 @@ export class WorldScene extends Phaser.Scene {
   private toggleSound() { this.game.events.emit("save-status", "ระบบเสียงจะเปิดใช้เมื่อเพิ่มไฟล์เสียงจริง"); }
 
   private savePosition() {
+    if (!this.player) return;
+    const x = Math.round(this.player.x);
+    const y = Math.round(this.player.y);
+    if (x === this.lastSavedX && y === this.lastSavedY) return;
     try {
       const save = loadSave();
-      save.player = { x: this.player.x, y: this.player.y, map: "verdant-village" };
+      save.player = { x, y, map: "verdant-village" };
       saveGame(save);
+      this.lastSavedX = x;
+      this.lastSavedY = y;
       this.game.events.emit("save-status", "บันทึกตำแหน่งแล้ว");
     } catch {
       this.game.events.emit("save-status", "บันทึกไม่ได้ — ตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์");
