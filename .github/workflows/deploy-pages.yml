@@ -47,6 +47,7 @@ jobs:
           out_tiles = root / "tilesets" / "punyworld-overworld-tileset.png"
           out_map = root / "maps" / "punyworld" / "verdant-village.json"
           out_player = root / "sprites" / "player.png"
+          out_npc = root / "sprites" / "npc.png"
           out_tiles.parent.mkdir(parents=True, exist_ok=True)
           out_map.parent.mkdir(parents=True, exist_ok=True)
           out_player.parent.mkdir(parents=True, exist_ok=True)
@@ -86,8 +87,12 @@ jobs:
           if player is None:
               raise SystemExit("Puny Characters sprite sheet was not found.")
           shutil.copy2(player, out_player)
+          npc = next(root.rglob("Character-Base.png"), None) or next(root.rglob("Warrior-Blue.png"), None)
+          if npc is None:
+              raise SystemExit("Puny Characters NPC sprite sheet was not found.")
+          shutil.copy2(npc, out_npc)
           print("Normalized game assets:")
-          for p in (out_tiles, out_map, out_player):
+          for p in (out_tiles, out_map, out_player, out_npc):
               print(f"{p} ({p.stat().st_size} bytes)")
           print("Map layers:", [layer.get("name") for layer in data.get("layers", [])])
           print("Tileset name:", attrs.get("name"))
