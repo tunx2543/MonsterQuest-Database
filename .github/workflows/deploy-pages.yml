@@ -18,14 +18,21 @@ jobs:
       - name: Extract uploaded game asset bundles
         shell: bash
         run: |
+          mkdir -p public/assets
           if [ -f PUNY_WORLD_READY_FOR_GITHUB.zip ]; then
             unzip -o PUNY_WORLD_READY_FOR_GITHUB.zip -d public/assets
             rm PUNY_WORLD_READY_FOR_GITHUB.zip
+          fi
+          if [ -f Puny-Characters.zip ]; then
+            unzip -o Puny-Characters.zip -d public/assets
+            rm Puny-Characters.zip
           fi
           if [ -f PUNY_CHARACTERS_READY_FOR_GITHUB.zip ]; then
             unzip -o PUNY_CHARACTERS_READY_FOR_GITHUB.zip -d public/assets
             rm PUNY_CHARACTERS_READY_FOR_GITHUB.zip
           fi
+          echo "Extracted asset files:"
+          find public/assets -maxdepth 5 -type f | sort | head -200
       - uses: actions/setup-node@v4
         with:
           node-version: 22
