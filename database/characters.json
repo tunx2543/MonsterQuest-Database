@@ -1,0 +1,138 @@
+[
+  {
+    "id": "CHR001",
+    "name_th": "อาจารย์อรุณ",
+    "name_en": "Professor Arun",
+    "role": "mentor_researcher",
+    "age": 52,
+    "home": "LOC01",
+    "portrait": "assets/characters/professor-arun.png",
+    "bio": "นักวิจัยผู้ศึกษาความสัมพันธ์ระหว่างธาตุและระบบนิเวศมอนสเตอร์ เป็นผู้มอบคู่หูตัวแรกและสมุดบันทึกภาคสนาม",
+    "personality": [
+      "ใจเย็น",
+      "ช่างสังเกต",
+      "มีเมตตา"
+    ],
+    "story_role": "มอบภารกิจสำรวจ 6 ภูมิภาคและสืบหาความผิดปกติของผลึกพลังงาน",
+    "dialogue_key": "professor_arun"
+  },
+  {
+    "id": "CHR002",
+    "name_th": "ลิน",
+    "name_en": "Lin",
+    "role": "rival",
+    "age": 16,
+    "home": "LOC01",
+    "portrait": "assets/characters/lin.png",
+    "bio": "นักฝึกมอนสเตอร์ที่มีความมุ่งมั่นและชอบวางแผนการต่อสู้ เป็นคู่แข่งที่เติบโตไปพร้อมผู้เล่น",
+    "personality": [
+      "มั่นใจ",
+      "จริงจัง",
+      "ยุติธรรม"
+    ],
+    "story_role": "ท้าประลองตามเมืองและช่วยผู้เล่นในเหตุการณ์สำคัญ",
+    "dialogue_key": "rival_lin"
+  },
+  {
+    "id": "CHR003",
+    "name_th": "เมษา",
+    "name_en": "Mesa",
+    "role": "ranger_captain",
+    "age": 29,
+    "home": "LOC04",
+    "portrait": "assets/characters/mesa.png",
+    "bio": "หัวหน้าหน่วยพิทักษ์ป่ากระซิบ เชี่ยวชาญการติดตามร่องรอยและช่วยมอนสเตอร์บาดเจ็บ",
+    "personality": [
+      "เด็ดขาด",
+      "รักธรรมชาติ",
+      "รอบคอบ"
+    ],
+    "story_role": "สอนระบบติดตามร่องรอยและปลดล็อกภารกิจช่วยเหลือ",
+    "dialogue_key": "ranger_mesa"
+  },
+  {
+    "id": "CHR004",
+    "name_th": "คีรัน",
+    "name_en": "Kiran",
+    "role": "harbor_gym_leader",
+    "age": 34,
+    "home": "LOC05",
+    "portrait": "assets/characters/kiran.png",
+    "bio": "ผู้ดูแลสนามประลองท่าเรือ เชี่ยวชาญทีมธาตุน้ำและการควบคุมสนาม",
+    "personality": [
+      "สุขุม",
+      "เป็นมิตร",
+      "มีวินัย"
+    ],
+    "story_role": "บททดสอบสนามประลองลำดับ 1",
+    "dialogue_key": "leader_kiran"
+  },
+  {
+    "id": "CHR005",
+    "name_th": "วายุ",
+    "name_en": "Wayu",
+    "role": "storm_gym_leader",
+    "age": 27,
+    "home": "LOC07",
+    "portrait": "assets/characters/wayu.png",
+    "bio": "นักสำรวจพายุผู้ใช้กลยุทธ์ความเร็วและสถานะผิดปกติ",
+    "personality": [
+      "กระตือรือร้น",
+      "กล้าหาญ",
+      "พูดตรง"
+    ],
+    "story_role": "บททดสอบสนามประลองลำดับ 2",
+    "dialogue_key": "leader_wayu"
+  },
+  {
+    "id": "CHR006",
+    "name_th": "ธารา",
+    "name_en": "Thara",
+    "role": "blacksmith",
+    "age": 41,
+    "home": "LOC08",
+    "portrait": "assets/characters/thara.png",
+    "bio": "ช่างตีเหล็กผู้สร้างอุปกรณ์จับมอนสเตอร์และเครื่องมือเดินทางจากแร่หายาก",
+    "personality": [
+      "จริงใจ",
+      "พิถีพิถัน",
+      "อารมณ์ดี"
+    ],
+    "story_role": "ปลดล็อกการคราฟต์อุปกรณ์และอัปเกรดเครื่องมือ",
+    "dialogue_key": "blacksmith_thara"
+  },
+  {
+    "id": "CHR007",
+    "name_th": "ไอริน",
+    "name_en": "Irin",
+    "role": "ice_gym_leader",
+    "age": 31,
+    "home": "LOC10",
+    "portrait": "assets/characters/irin.png",
+    "bio": "ผู้พิทักษ์วิหารผลึก เชี่ยวชาญการตั้งรับและควบคุมความเร็วด้วยสภาพอากาศ",
+    "personality": [
+      "สงบ",
+      "ลึกลับ",
+      "เมตตา"
+    ],
+    "story_role": "บททดสอบสนามประลองลำดับ 3 และเบาะแสวิหาร",
+    "dialogue_key": "leader_irin"
+  },
+  {
+    "id": "CHR008",
+    "name_th": "ศาสตราจารย์เงา",
+    "name_en": "Professor Veil",
+    "role": "antagonist",
+    "age": 46,
+    "home": "LOC09",
+    "portrait": "assets/characters/professor-veil.png",
+    "bio": "นักวิจัยที่เชื่อว่าพลังผลึกควรถูกควบคุมเพื่อบังคับวิวัฒนาการของมอนสเตอร์",
+    "personality": [
+      "ฉลาด",
+      "เยือกเย็น",
+      "ยึดมั่นความคิด"
+    ],
+    "story_role": "ตัวละครฝ่ายตรงข้ามที่มีแรงจูงใจจากความเชื่อเรื่องการควบคุมพลัง ไม่ใช่ความชั่วร้ายไร้เหตุผล",
+    "dialogue_key": "antagonist_veil"
+  }
+]
