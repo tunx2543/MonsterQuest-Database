@@ -6,6 +6,10 @@ const game = new Phaser.Game(gameConfig);
 const loadingMessage = document.querySelector<HTMLParagraphElement>("#loading-message");
 const loadingPanel = document.querySelector<HTMLElement>("#loading-panel");
 const saveStatus = document.querySelector<HTMLElement>("#save-status");
+const dialoguePanel = document.querySelector<HTMLElement>("#dialogue-panel");
+const dialogueName = document.querySelector<HTMLElement>("#dialogue-name");
+const dialogueText = document.querySelector<HTMLElement>("#dialogue-text");
+const closeDialogue = () => dialoguePanel?.classList.remove("is-visible");
 
 game.events.on("assets-ready", () => loadingPanel?.classList.add("is-hidden"));
 game.events.on("assets-error", (message: string) => {
@@ -15,6 +19,13 @@ game.events.on("assets-error", (message: string) => {
 game.events.on("save-status", (message: string) => {
   if (saveStatus) saveStatus.textContent = message;
 });
+game.events.on("dialogue-show", (name: string, message: string, role: string) => {
+  if (dialogueName) dialogueName.textContent = name;
+  if (dialogueText) dialogueText.textContent = message;
+  dialoguePanel?.classList.add("is-visible");
+});
+game.events.on("dialogue-hide", closeDialogue);
+document.querySelector("#dialogue-close")?.addEventListener("click", closeDialogue);
 
 const directionButtons = document.querySelectorAll<HTMLButtonElement>("[data-dir]");
 directionButtons.forEach((button) => {
