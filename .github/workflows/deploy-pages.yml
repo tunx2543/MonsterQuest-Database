@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          mkdir -p public/assets
+          mkdir -p public/assets public/database\n          cp database/*.json public/database/
           for archive in PUNY_WORLD_READY_FOR_GITHUB.zip PUNY_WORLD_v1.zip; do
             if [ -f "$archive" ]; then
               unzip -o "$archive" -d public/assets
