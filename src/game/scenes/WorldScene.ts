@@ -15,20 +15,34 @@ export class WorldScene extends Phaser.Scene {
 
   create() {
     const map = this.make.tilemap({ key: "world-map" });
-    const tiles = map.addTilesetImage("verdant-meadow", "world-tiles");
-    if (!tiles) throw new Error("Tileset 'verdant-meadow' is missing from the map.");
+    const tiles = map.addTilesetImage("punyworld-overworld", "world-tiles");
+    if (!tiles) throw new Error("Tileset 'punyworld-overworld' is missing from the map.");
+
     const ground = map.createLayer("Ground", tiles, 0, 0);
-    this.obstacles = map.createLayer("Obstacles", tiles, 0, 0) ?? undefined;
-    if (!ground) throw new Error("Map layer Ground is missing.");
-    if (!this.obstacles) throw new Error("Map layer Obstacles is missing.");
+    const objects = map.createLayer("Objects", tiles, 0, 0);
+    this.obstacles = map.createLayer("Collision", tiles, 0, 0) ?? undefined;
+    if (!ground || !objects || !this.obstacles) {
+      throw new Error("Puny World map is missing Ground, Objects or Collision layer.");
+    }
+    objects.setDepth(2);
+    this.obstacles.setVisible(false);
     this.obstacles.setCollisionByProperty({ collides: true });
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 
     const saved = loadSave();
-    this.player = this.physics.add.sprite(saved.player.x, saved.player.y, "player", 0);
+    const spawn = saved.player.map === "verdant-village"
+      ? saved.player
+      : { x: 240, y: 240, map: "verdant-village" };
+    this.player = this.physics.add.sprite(spawn.x, spawn.y, "player", 0);
     this.player.setSize(18, 14).setOffset(7, 16);
     this.player.setDepth(10);
     this.physics.add.collider(this.player, this.obstacles);
+
+    // Roofs and upper building details render over the player, as in classic top-down RPGs.
+    const above = map.createLayer("Above_Player", tiles, 0, 0);
+    if (!above) throw new Error("Map layer Above_Player is missing.");
+    above.setDepth(20);
+
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
     this.cameras.main.setZoom(2);
@@ -48,8 +62,9 @@ export class WorldScene extends Phaser.Scene {
       this.game.events.off("toggle-sound", this.toggleSound, this);
       this.savePosition();
     });
+    this.savePosition();
     this.game.events.emit("assets-ready");
-    this.game.events.emit("save-status", "โลกพร้อมแล้ว");
+    this.game.events.emit("save-status", "เข้าสู่ Verdant Village แล้ว");
   }
 
   update(_time: number, delta: number) {
@@ -78,8 +93,6 @@ export class WorldScene extends Phaser.Scene {
     const nextX = this.player.x + vector.x;
     const nextY = this.player.y + vector.y;
 
-    // Grid movement is discrete, so test the four feet/body corners against Tiled collision
-    // properties explicitly instead of relying only on Arcade's velocity-based collider.
     const samples = [
       [nextX - 7, nextY - 5], [nextX + 7, nextY - 5],
       [nextX - 7, nextY + 5], [nextX + 7, nextY + 5],
@@ -106,7 +119,7 @@ export class WorldScene extends Phaser.Scene {
   private savePosition() {
     try {
       const save = loadSave();
-      save.player = { x: this.player.x, y: this.player.y, map: "verdant-meadow" };
+      save.player = { x: this.player.x, y: this.player.y, map: "verdant-village" };
       saveGame(save);
       this.game.events.emit("save-status", "บันทึกตำแหน่งแล้ว");
     } catch {
