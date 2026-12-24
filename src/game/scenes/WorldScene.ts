@@ -32,7 +32,7 @@ export class WorldScene extends Phaser.Scene {
   const saved=loadSave();
   const spawn=saved.player.map==="verdant-village"?saved.player:{x:240,y:240,map:"verdant-village"};
   this.player=this.physics.add.sprite(spawn.x,spawn.y,"player",0);
-  this.player.setSize(18,14).setOffset(7,16).setDepth(10).setCollideWorldBounds(true);
+  this.player.setSize(10,8).setOffset(3,7).setDepth(10).setCollideWorldBounds(true);
   if(this.obstacles) this.physics.add.collider(this.player,this.obstacles);
   const above=map.createLayer("Above_Player",tiles,0,0)??map.createLayer("Tile Layer 3",tiles,0,0);
   if(above) above.setDepth(20);
@@ -78,15 +78,14 @@ export class WorldScene extends Phaser.Scene {
    const point=points[index];const [fx,fy]=fallback[index%fallback.length];
    const x=point?.x??fx;const y=point?.y??fy;
    const sprite=this.physics.add.sprite(x,y,"npc",0);
-   sprite.setSize(18,14).setOffset(7,16).setDepth(9).setCollideWorldBounds(true);
+   sprite.setSize(10,8).setOffset(3,7).setDepth(9).setCollideWorldBounds(true);
    sprite.setTint([0xffffff,0xc5e7ff,0xffd7b5,0xd8f0c4,0xf2c8e9][index%5]);
    if(this.obstacles)this.physics.add.collider(sprite,this.obstacles);
    this.physics.add.collider(this.player,sprite);
    const label=this.add.text(x,y-23,data.name_th,{fontFamily:"sans-serif",fontSize:"10px",color:"#fff4c7",stroke:"#17241b",strokeThickness:3,align:"center"}).setOrigin(0.5,1).setDepth(30);
    this.npcs.push({data,sprite,label,homeX:x,homeY:y,direction:DIRECTIONS[index%4],changeAt:this.time.now+700+(index*173)%1200});
-   for(const [dir,row] of (["down","left","right","up"] as Direction[]).entries()){
-    this.anims.create({key:`npc-${index}-walk-${dir}`,frames:this.anims.generateFrameNumbers("npc",{start:row*4,end:row*4+3}),frameRate:7,repeat:-1});
-   }
+   const rows:Record<Direction,number>={down:0,left:1,right:2,up:3};
+   for(const dir of DIRECTIONS){const row=rows[dir];this.anims.create({key:`npc-${index}-walk-${dir}`,frames:this.anims.generateFrameNumbers("npc",{start:row*4,end:row*4+3}),frameRate:7,repeat:-1});}
   });
  }
  update(_time:number,delta:number){
