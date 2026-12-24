@@ -1,0 +1,92 @@
+[
+  {
+    "id": "NORMAL",
+    "name_th": "ปกติ",
+    "name_en": "NORMAL"
+  },
+  {
+    "id": "FIRE",
+    "name_th": "ไฟ",
+    "name_en": "FIRE"
+  },
+  {
+    "id": "WATER",
+    "name_th": "น้ำ",
+    "name_en": "WATER"
+  },
+  {
+    "id": "GRASS",
+    "name_th": "พฤกษา",
+    "name_en": "GRASS"
+  },
+  {
+    "id": "ELECTRIC",
+    "name_th": "สายฟ้า",
+    "name_en": "ELECTRIC"
+  },
+  {
+    "id": "ICE",
+    "name_th": "น้ำแข็ง",
+    "name_en": "ICE"
+  },
+  {
+    "id": "FIGHTING",
+    "name_th": "ต่อสู้",
+    "name_en": "FIGHTING"
+  },
+  {
+    "id": "POISON",
+    "name_th": "พิษ",
+    "name_en": "POISON"
+  },
+  {
+    "id": "GROUND",
+    "name_th": "ดิน",
+    "name_en": "GROUND"
+  },
+  {
+    "id": "FLYING",
+    "name_th": "เวหา",
+    "name_en": "FLYING"
+  },
+  {
+    "id": "PSYCHIC",
+    "name_th": "จิต",
+    "name_en": "PSYCHIC"
+  },
+  {
+    "id": "BUG",
+    "name_th": "แมลง",
+    "name_en": "BUG"
+  },
+  {
+    "id": "ROCK",
+    "name_th": "ศิลา",
+    "name_en": "ROCK"
+  },
+  {
+    "id": "GHOST",
+    "name_th": "วิญญาณ",
+    "name_en": "GHOST"
+  },
+  {
+    "id": "DRAGON",
+    "name_th": "มังกร",
+    "name_en": "DRAGON"
+  },
+  {
+    "id": "DARK",
+    "name_th": "เงา",
+    "name_en": "DARK"
+  },
+  {
+    "id": "STEEL",
+    "name_th": "โลหะ",
+    "name_en": "STEEL"
+  },
+  {
+    "id": "FAIRY",
+    "name_th": "ภูต",
+    "name_en": "FAIRY"
+  }
+]
