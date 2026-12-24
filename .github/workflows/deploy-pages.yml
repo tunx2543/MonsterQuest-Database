@@ -26,6 +26,14 @@ jobs:
             unzip -o PUNY_CHARACTERS_READY_FOR_GITHUB.zip -d public/assets
             rm PUNY_CHARACTERS_READY_FOR_GITHUB.zip
           fi
+      - name: Download public-domain Puny Characters pack
+        shell: bash
+        run: |
+          mkdir -p public/assets/sprites/puny-characters
+          curl -L --fail --retry 3 'https://drive.usercontent.google.com/download?confirm=t&export=download&id=1EVvsO8TXp4bi7DAS-ww6Anna8TYb4e2k' -o /tmp/Puny-Characters.zip
+          file /tmp/Puny-Characters.zip
+          unzip -o /tmp/Puny-Characters.zip -d public/assets/sprites/puny-characters
+          find public/assets/sprites/puny-characters -maxdepth 3 -type f | sort | head -200
       - uses: actions/setup-node@v4
         with:
           node-version: 22
