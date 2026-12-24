@@ -15,28 +15,84 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract uploaded game asset bundles
+      - name: Extract and normalize uploaded game assets
         shell: bash
         run: |
+          set -e
           mkdir -p public/assets
-          if [ -f PUNY_WORLD_READY_FOR_GITHUB.zip ]; then
-            unzip -o PUNY_WORLD_READY_FOR_GITHUB.zip -d public/assets
-            rm PUNY_WORLD_READY_FOR_GITHUB.zip
-          fi
-          if [ -f PUNY_WORLD_v1.zip ]; then
-            unzip -o PUNY_WORLD_v1.zip -d public/assets
-            rm PUNY_WORLD_v1.zip
-          fi
-          if [ -f Puny-Characters.zip ]; then
-            unzip -o Puny-Characters.zip -d public/assets
-            rm Puny-Characters.zip
-          fi
-          if [ -f PUNY_CHARACTERS_READY_FOR_GITHUB.zip ]; then
-            unzip -o PUNY_CHARACTERS_READY_FOR_GITHUB.zip -d public/assets
-            rm PUNY_CHARACTERS_READY_FOR_GITHUB.zip
-          fi
-          echo "Extracted asset files:"
-          find public/assets -maxdepth 5 -type f | sort | head -200
+          for archive in PUNY_WORLD_READY_FOR_GITHUB.zip PUNY_WORLD_v1.zip; do
+            if [ -f "$archive" ]; then
+              unzip -o "$archive" -d public/assets
+              rm "$archive"
+            fi
+          done
+          for archive in Puny-Characters.zip PUNY_CHARACTERS_READY_FOR_GITHUB.zip; do
+            if [ -f "$archive" ]; then
+              unzip -o "$archive" -d public/assets
+              rm "$archive"
+            fi
+          done
+          python3 - <<'PY'
+          import json, shutil, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          root = Path("public/assets")
+          world = next(root.rglob("punyworld-overworld-tileset.png"), None)
+          tsx = next(root.rglob("punyworld-overworld-tiles.tsx"), None)
+          maps = sorted(root.rglob("samplemap*.tmj"))
+          if world is None or tsx is None or not maps:
+              raise SystemExit("Puny World archive extracted, but its tileset or Tiled maps could not be located.")
+          
+          out_tiles = root / "tilesets" / "punyworld-overworld-tileset.png"
+          out_map = root / "maps" / "punyworld" / "verdant-village.json"
+          out_player = root / "sprites" / "player.png"
+          out_tiles.parent.mkdir(parents=True, exist_ok=True)
+          out_map.parent.mkdir(parents=True, exist_ok=True)
+          out_player.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copy2(world, out_tiles)
+
+          # samplemap2 is the village/settlement scene in the supplied Puny World pack.
+          chosen = next((p for p in maps if p.name == "samplemap2.tmj"), maps[0])
+          data = json.loads(chosen.read_text(encoding="utf-8"))
+          tsx_root = ET.parse(tsx).getroot()
+          attrs = {k: v for k, v in tsx_root.attrib.items()}
+          for key in ("tilewidth", "tileheight", "tilecount", "columns"):
+              if key in attrs: attrs[key] = int(attrs[key])
+          image = tsx_root.find("image")
+          if image is not None:
+              attrs["image"] = out_tiles.name
+              if "width" in image.attrib: attrs["imagewidth"] = int(image.attrib["width"])
+              if "height" in image.attrib: attrs["imageheight"] = int(image.attrib["height"])
+          tiles = []
+          for tile in tsx_root.findall("tile"):
+              entry = {"id": int(tile.attrib["id"])}
+              props = tile.find("properties")
+              if props is not None:
+                  entry["properties"] = [{"name": p.attrib["name"], "type": p.attrib.get("type", "string"), "value": p.attrib.get("value", "")} for p in props.findall("property")]
+              tiles.append(entry)
+          if tiles: attrs["tiles"] = tiles
+          embedded = []
+          for entry in data.get("tilesets", []):
+              if "source" in entry:
+                  embedded.append({"firstgid": entry["firstgid"], **attrs})
+              else:
+                  embedded.append(entry)
+          data["tilesets"] = embedded
+          out_map.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+
+          # Use a real sprite sheet from the uploaded Puny Characters pack.
+          player = next(root.rglob("Warrior-Blue.png"), None) or next(root.rglob("Character-Base.png"), None)
+          if player is None:
+              raise SystemExit("Puny Characters sprite sheet was not found.")
+          shutil.copy2(player, out_player)
+          print("Normalized game assets:")
+          for p in (out_tiles, out_map, out_player):
+              print(f"{p} ({p.stat().st_size} bytes)")
+          print("Map layers:", [layer.get("name") for layer in data.get("layers", [])])
+          print("Tileset name:", attrs.get("name"))
+          PY
+          echo "Normalized asset files:"
+          find public/assets/tilesets public/assets/maps public/assets/sprites -type f -maxdepth 5 -print
       - uses: actions/setup-node@v4
         with:
           node-version: 22
