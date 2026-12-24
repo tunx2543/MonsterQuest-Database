@@ -27,7 +27,7 @@ export class BootScene extends Phaser.Scene {
       if (["player", "world-tiles", "world-map"].includes(file.key)) {
         const message = file.key === "player"
           ? "ยังขาดไฟล์ตัวละครผู้เล่น public/assets/sprites/player.png — ต้องนำเข้าชุด Puny Characters ก่อน"
-          : "ยังขาดไฟล์แผนที่หรือ Tileset Puny World — อัปโหลด PUNY_WORLD_READY_FOR_GITHUB.zip เข้า Repository แล้ว Build ใหม่";
+          : "โหลดแผนที่หรือ Tileset Puny World ไม่สำเร็จ — ตรวจสอบไฟล์ที่ถูกนำเข้าและโฟลเดอร์ assets";
         this.game.events.emit("assets-error", message);
       }
     });
