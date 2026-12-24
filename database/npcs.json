@@ -1,0 +1,92 @@
+[
+  {
+    "id": "NPC001",
+    "name_th": "ยายพิม",
+    "name_en": "Pim",
+    "role": "healer",
+    "location_id": "LOC01",
+    "service": "รักษาทีมมอนสเตอร์และอธิบายสถานะผิดปกติ",
+    "portrait": null,
+    "dialogue_key": "npc001"
+  },
+  {
+    "id": "NPC002",
+    "name_th": "ต้น",
+    "name_en": "Ton",
+    "role": "shopkeeper",
+    "location_id": "LOC02",
+    "service": "ขายยาฟื้นพลัง ลูกบอลจับมอนสเตอร์ และอุปกรณ์พื้นฐาน",
+    "portrait": null,
+    "dialogue_key": "npc002"
+  },
+  {
+    "id": "NPC003",
+    "name_th": "นิดา",
+    "name_en": "Nida",
+    "role": "research_assistant",
+    "location_id": "LOC01",
+    "service": "เปิดสมุดข้อมูลมอนสเตอร์และรางวัลการค้นพบ",
+    "portrait": null,
+    "dialogue_key": "npc003"
+  },
+  {
+    "id": "NPC004",
+    "name_th": "ผู้คุมท่าเรือ",
+    "name_en": "Harbor Keeper",
+    "role": "transport",
+    "location_id": "LOC05",
+    "service": "ปลดล็อกการเดินทางทางเรือเมื่อผ่านภารกิจ",
+    "portrait": null,
+    "dialogue_key": "npc004"
+  },
+  {
+    "id": "NPC005",
+    "name_th": "ช่างสำรวจภพ",
+    "name_en": "Phop",
+    "role": "quest_giver",
+    "location_id": "LOC04",
+    "service": "มอบภารกิจเก็บตัวอย่างร่องรอยและช่วยมอนสเตอร์",
+    "portrait": null,
+    "dialogue_key": "npc005"
+  },
+  {
+    "id": "NPC006",
+    "name_th": "ลุงคำ",
+    "name_en": "Uncle Kham",
+    "role": "fisher",
+    "location_id": "LOC05",
+    "service": "สอนตกปลาและโอกาสพบมอนสเตอร์น้ำ",
+    "portrait": null,
+    "dialogue_key": "npc006"
+  },
+  {
+    "id": "NPC007",
+    "name_th": "ช่างไฟนิล",
+    "name_en": "Nil",
+    "role": "engineer",
+    "location_id": "LOC07",
+    "service": "ซ่อมเครื่องตรวจพายุและปลดล็อกพื้นที่พายุ",
+    "portrait": null,
+    "dialogue_key": "npc007"
+  },
+  {
+    "id": "NPC008",
+    "name_th": "นายช่างกล้า",
+    "name_en": "Kla",
+    "role": "miner",
+    "location_id": "LOC08",
+    "service": "แลกแร่เป็นวัสดุอัปเกรดอุปกรณ์",
+    "portrait": null,
+    "dialogue_key": "npc008"
+  },
+  {
+    "id": "NPC009",
+    "name_th": "แม่เฒ่าหิมะ",
+    "name_en": "Snow Elder",
+    "role": "lore_keeper",
+    "location_id": "LOC10",
+    "service": "เล่าตำนานผลึกและเปิดทางสู่วิหาร",
+    "portrait": null,
+    "dialogue_key": "npc009"
+  }
+]
