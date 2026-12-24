@@ -22,11 +22,12 @@ export class BootScene extends Phaser.Scene {
     this.load.json("monsterEcology", DB + "monster_ecology.json");
 
     this.load.spritesheet("player", ASSETS + "sprites/player.png", { frameWidth: 32, frameHeight: 32 });
+    this.load.spritesheet("npc", ASSETS + "sprites/npc.png", { frameWidth: 32, frameHeight: 32 });
     this.load.image("world-tiles", ASSETS + "tilesets/punyworld-overworld-tileset.png");
     this.load.tilemapTiledJSON("world-map", ASSETS + "maps/punyworld/verdant-village.json");
 
     this.load.on("loaderror", (file: Phaser.Loader.File) => {
-      const critical = ["player", "world-tiles", "world-map"];
+      const critical = ["player", "npc", "world-tiles", "world-map"];
       const message = critical.includes(file.key)
         ? "โหลดภาพตัวละครหรือแผนที่ไม่สำเร็จ กรุณารีเฟรชหน้าเกมอีกครั้ง"
         : `โหลดข้อมูลเกมไม่สำเร็จ: ${file.key} กรุณาตรวจสอบการเผยแพร่ไฟล์เกม`;
@@ -34,7 +35,7 @@ export class BootScene extends Phaser.Scene {
     });
 
     this.load.once("complete", () => {
-      const missing = !this.textures.exists("player") ||
+      const missing = !this.textures.exists("player") || !this.textures.exists("npc") ||
         !this.textures.exists("world-tiles") ||
         !this.cache.tilemap.exists("world-map");
       if (missing) this.game.events.emit("assets-error", "ไฟล์แผนที่หรือภาพตัวละครไม่ครบ กรุณารีเฟรชอีกครั้ง");
@@ -51,7 +52,7 @@ export class BootScene extends Phaser.Scene {
 
     const database = Object.fromEntries(requiredData.map((key) => [key, this.cache.json.get(key)]));
     this.registry.set("database", database);
-    if (!this.textures.exists("player") || !this.textures.exists("world-tiles") || !this.cache.tilemap.exists("world-map")) {
+    if (!this.textures.exists("player") || !this.textures.exists("npc") || !this.textures.exists("world-tiles") || !this.cache.tilemap.exists("world-map")) {
       this.game.events.emit("assets-error", "ไฟล์แผนที่หรือภาพตัวละครไม่ครบ กรุณารีเฟรชอีกครั้ง");
       return;
     }
