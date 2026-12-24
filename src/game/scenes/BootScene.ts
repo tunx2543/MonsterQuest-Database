@@ -18,17 +18,17 @@ export class BootScene extends Phaser.Scene {
     this.load.json("npcs", DB + "npcs.json");
     this.load.json("monsterEcology", DB + "monster_ecology.json");
 
-    // Load only original, licensed PNG/Tiled files. Never synthesize replacement art.
+    // Real creator-supplied Puny World tileset and Tiled map.
     this.load.spritesheet("player", ASSETS + "sprites/player.png", { frameWidth: 32, frameHeight: 32 });
-    this.load.image("world-tiles", ASSETS + "tilesets/verdant-meadow.png");
-    this.load.tilemapTiledJSON("world-map", ASSETS + "maps/verdant-meadow.json");
+    this.load.image("world-tiles", ASSETS + "tilesets/punyworld-overworld-tileset.png");
+    this.load.tilemapTiledJSON("world-map", ASSETS + "maps/punyworld/verdant-village.json");
 
     this.load.on("loaderror", (file: Phaser.Loader.File) => {
       if (["player", "world-tiles", "world-map"].includes(file.key)) {
-        this.game.events.emit(
-          "assets-error",
-          "ยังไม่สามารถเข้าโลกเกมได้: ต้องนำเข้าไฟล์ PNG ตัวละคร, tileset และแผนที่ Tiled จริงใน public/assets ก่อน (ไม่มีภาพ placeholder หรือภาพวาดจากโค้ด)"
-        );
+        const message = file.key === "player"
+          ? "ยังขาดไฟล์ตัวละครผู้เล่น public/assets/sprites/player.png — ต้องนำเข้าชุด Puny Characters ก่อน"
+          : "ยังขาดไฟล์แผนที่หรือ Tileset Puny World — อัปโหลด PUNY_WORLD_READY_FOR_GITHUB.zip เข้า Repository แล้ว Build ใหม่";
+        this.game.events.emit("assets-error", message);
       }
     });
   }
@@ -45,7 +45,7 @@ export class BootScene extends Phaser.Scene {
     const npcs = this.cache.json.get("npcs") as unknown[];
     const monsterEcology = this.cache.json.get("monsterEcology") as unknown[];
     this.registry.set("database", { monsters, elements, skills, evolutions, regions, locations, encounters, characters, npcs, monsterEcology });
-    if (!this.textures.exists("player") || !this.cache.tilemap.exists("world-map")) return;
+    if (!this.textures.exists("player") || !this.textures.exists("world-tiles") || !this.cache.tilemap.exists("world-map")) return;
     this.scene.start("WorldScene");
   }
 }
