@@ -1,0 +1,2894 @@
+[
+  {
+    "region_id": "REG01",
+    "region_name": "Whispering Woods",
+    "method": "grass_or_habitat_zone",
+    "entries": [
+      {
+        "monster_id": "MQ016",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ017",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 20,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ018",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 22,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ034",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ035",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 20,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ036",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 22,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ052",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ053",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 20,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ054",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 22,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ070",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ071",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 20,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ072",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 22,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ088",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ089",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 20,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ090",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 22,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ106",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ107",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 20,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ108",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 22,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ124",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ125",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 20,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ126",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 22,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ142",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ143",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 20,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ144",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 22,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "fog"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      }
+    ]
+  },
+  {
+    "region_id": "REG02",
+    "region_name": "Verdant Meadow",
+    "method": "grass_or_habitat_zone",
+    "entries": [
+      {
+        "monster_id": "MQ001",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ002",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ003",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ019",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ020",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ021",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ037",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ038",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ039",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ055",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ056",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ057",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ073",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ074",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ075",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ091",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ092",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ093",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ109",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ110",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ111",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ127",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ128",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ129",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ145",
+        "weight": 24,
+        "level_min": 2,
+        "level_max": 14,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ146",
+        "weight": 8,
+        "level_min": 5,
+        "level_max": 16,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ147",
+        "weight": 3,
+        "level_min": 8,
+        "level_max": 18,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "wind"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      }
+    ]
+  },
+  {
+    "region_id": "REG03",
+    "region_name": "Azure Lake",
+    "method": "grass_or_habitat_zone",
+    "entries": [
+      {
+        "monster_id": "MQ007",
+        "weight": 24,
+        "level_min": 8,
+        "level_max": 26,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ008",
+        "weight": 8,
+        "level_min": 11,
+        "level_max": 28,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ009",
+        "weight": 3,
+        "level_min": 14,
+        "level_max": 30,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ025",
+        "weight": 24,
+        "level_min": 8,
+        "level_max": 26,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ026",
+        "weight": 8,
+        "level_min": 11,
+        "level_max": 28,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ027",
+        "weight": 3,
+        "level_min": 14,
+        "level_max": 30,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ043",
+        "weight": 24,
+        "level_min": 8,
+        "level_max": 26,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ044",
+        "weight": 8,
+        "level_min": 11,
+        "level_max": 28,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ045",
+        "weight": 3,
+        "level_min": 14,
+        "level_max": 30,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ061",
+        "weight": 24,
+        "level_min": 8,
+        "level_max": 26,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ062",
+        "weight": 8,
+        "level_min": 11,
+        "level_max": 28,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ063",
+        "weight": 3,
+        "level_min": 14,
+        "level_max": 30,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ079",
+        "weight": 24,
+        "level_min": 8,
+        "level_max": 26,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ080",
+        "weight": 8,
+        "level_min": 11,
+        "level_max": 28,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ081",
+        "weight": 3,
+        "level_min": 14,
+        "level_max": 30,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ097",
+        "weight": 24,
+        "level_min": 8,
+        "level_max": 26,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ098",
+        "weight": 8,
+        "level_min": 11,
+        "level_max": 28,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ099",
+        "weight": 3,
+        "level_min": 14,
+        "level_max": 30,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ115",
+        "weight": 24,
+        "level_min": 8,
+        "level_max": 26,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ116",
+        "weight": 8,
+        "level_min": 11,
+        "level_max": 28,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ117",
+        "weight": 3,
+        "level_min": 14,
+        "level_max": 30,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ133",
+        "weight": 24,
+        "level_min": 8,
+        "level_max": 26,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ134",
+        "weight": 8,
+        "level_min": 11,
+        "level_max": 28,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ135",
+        "weight": 3,
+        "level_min": 14,
+        "level_max": 30,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "rain",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      }
+    ]
+  },
+  {
+    "region_id": "REG04",
+    "region_name": "Thunder Plains",
+    "method": "grass_or_habitat_zone",
+    "entries": [
+      {
+        "monster_id": "MQ010",
+        "weight": 24,
+        "level_min": 14,
+        "level_max": 32,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ011",
+        "weight": 8,
+        "level_min": 17,
+        "level_max": 34,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ012",
+        "weight": 3,
+        "level_min": 20,
+        "level_max": 36,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ028",
+        "weight": 24,
+        "level_min": 14,
+        "level_max": 32,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ029",
+        "weight": 8,
+        "level_min": 17,
+        "level_max": 34,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ030",
+        "weight": 3,
+        "level_min": 20,
+        "level_max": 36,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ046",
+        "weight": 24,
+        "level_min": 14,
+        "level_max": 32,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ047",
+        "weight": 8,
+        "level_min": 17,
+        "level_max": 34,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ048",
+        "weight": 3,
+        "level_min": 20,
+        "level_max": 36,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ064",
+        "weight": 24,
+        "level_min": 14,
+        "level_max": 32,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ065",
+        "weight": 8,
+        "level_min": 17,
+        "level_max": 34,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ066",
+        "weight": 3,
+        "level_min": 20,
+        "level_max": 36,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ082",
+        "weight": 24,
+        "level_min": 14,
+        "level_max": 32,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ083",
+        "weight": 8,
+        "level_min": 17,
+        "level_max": 34,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ084",
+        "weight": 3,
+        "level_min": 20,
+        "level_max": 36,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ100",
+        "weight": 24,
+        "level_min": 14,
+        "level_max": 32,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ101",
+        "weight": 8,
+        "level_min": 17,
+        "level_max": 34,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ102",
+        "weight": 3,
+        "level_min": 20,
+        "level_max": 36,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ118",
+        "weight": 24,
+        "level_min": 14,
+        "level_max": 32,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ119",
+        "weight": 8,
+        "level_min": 17,
+        "level_max": 34,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ120",
+        "weight": 3,
+        "level_min": 20,
+        "level_max": 36,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ136",
+        "weight": 24,
+        "level_min": 14,
+        "level_max": 32,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ137",
+        "weight": 8,
+        "level_min": 17,
+        "level_max": 34,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ138",
+        "weight": 3,
+        "level_min": 20,
+        "level_max": 36,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "wind",
+          "storm"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      }
+    ]
+  },
+  {
+    "region_id": "REG05",
+    "region_name": "Ember Ridge",
+    "method": "grass_or_habitat_zone",
+    "entries": [
+      {
+        "monster_id": "MQ004",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ005",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ006",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ022",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ023",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ024",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ040",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ041",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ042",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ058",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ059",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ060",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ076",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ077",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ078",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ094",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ095",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ096",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ112",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ113",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ114",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ130",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ131",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ132",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ148",
+        "weight": 24,
+        "level_min": 20,
+        "level_max": 40,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ149",
+        "weight": 8,
+        "level_min": 23,
+        "level_max": 42,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ150",
+        "weight": 3,
+        "level_min": 26,
+        "level_max": 44,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "heat",
+          "ashfall"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      }
+    ]
+  },
+  {
+    "region_id": "REG06",
+    "region_name": "Frostpeak",
+    "method": "grass_or_habitat_zone",
+    "entries": [
+      {
+        "monster_id": "MQ013",
+        "weight": 24,
+        "level_min": 26,
+        "level_max": 48,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ014",
+        "weight": 8,
+        "level_min": 29,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ015",
+        "weight": 3,
+        "level_min": 32,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ031",
+        "weight": 24,
+        "level_min": 26,
+        "level_max": 48,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ032",
+        "weight": 8,
+        "level_min": 29,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ033",
+        "weight": 3,
+        "level_min": 32,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ049",
+        "weight": 24,
+        "level_min": 26,
+        "level_max": 48,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ050",
+        "weight": 8,
+        "level_min": 29,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ051",
+        "weight": 3,
+        "level_min": 32,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ067",
+        "weight": 24,
+        "level_min": 26,
+        "level_max": 48,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ068",
+        "weight": 8,
+        "level_min": 29,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ069",
+        "weight": 3,
+        "level_min": 32,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ085",
+        "weight": 24,
+        "level_min": 26,
+        "level_max": 48,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ086",
+        "weight": 8,
+        "level_min": 29,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ087",
+        "weight": 3,
+        "level_min": 32,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ103",
+        "weight": 24,
+        "level_min": 26,
+        "level_max": 48,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ104",
+        "weight": 8,
+        "level_min": 29,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ105",
+        "weight": 3,
+        "level_min": 32,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ121",
+        "weight": 24,
+        "level_min": 26,
+        "level_max": 48,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ122",
+        "weight": 8,
+        "level_min": 29,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ123",
+        "weight": 3,
+        "level_min": 32,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      },
+      {
+        "monster_id": "MQ139",
+        "weight": 24,
+        "level_min": 26,
+        "level_max": 48,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ140",
+        "weight": 8,
+        "level_min": 29,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": []
+      },
+      {
+        "monster_id": "MQ141",
+        "weight": 3,
+        "level_min": 32,
+        "level_max": 50,
+        "time": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "weather": [
+          "clear",
+          "snow",
+          "blizzard"
+        ],
+        "conditions": [
+          "rare_encounter",
+          "special_event"
+        ]
+      }
+    ]
+  }
+]
