@@ -1,0 +1,182 @@
+[
+  {
+    "id": "REG01",
+    "habitat": "Whispering Woods",
+    "name_th": "ป่ากระซิบ",
+    "name_en": "Whispering Woods",
+    "biome": "temperate_forest",
+    "description": "ป่าดึกดำบรรพ์ที่เสียงใบไม้คล้ายเสียงกระซิบ มีทางเดินเก่าและซากศาลาหินซ่อนอยู่",
+    "level_range": [
+      2,
+      18
+    ],
+    "recommended_badge": 0,
+    "weather": [
+      "clear",
+      "rain",
+      "fog"
+    ],
+    "connections": [
+      "LOC01",
+      "LOC03",
+      "LOC04"
+    ],
+    "landmarks": [
+      "ต้นไม้พันปี",
+      "ลานหิ่งห้อย",
+      "ศาลาหินรากไม้"
+    ],
+    "map": "assets/maps/whispering-woods.json",
+    "tileset": "assets/tilesets/forest.png"
+  },
+  {
+    "id": "REG02",
+    "habitat": "Verdant Meadow",
+    "name_th": "ทุ่งมรกต",
+    "name_en": "Verdant Meadow",
+    "biome": "grassland",
+    "description": "ทุ่งหญ้ากว้างและพื้นที่ชุ่มน้ำ เป็นแหล่งเริ่มต้นฝึกจับมอนสเตอร์และเรียนรู้ระบบธาตุ",
+    "level_range": [
+      2,
+      14
+    ],
+    "recommended_badge": 0,
+    "weather": [
+      "clear",
+      "rain",
+      "wind"
+    ],
+    "connections": [
+      "LOC01",
+      "LOC02",
+      "LOC03"
+    ],
+    "landmarks": [
+      "ทุ่งดอกดาว",
+      "สะพานไม้เก่า",
+      "เนินกังหันลม"
+    ],
+    "map": "assets/maps/verdant-meadow.json",
+    "tileset": "assets/tilesets/meadow.png"
+  },
+  {
+    "id": "REG03",
+    "habitat": "Azure Lake",
+    "name_th": "ทะเลสาบอาซูร์",
+    "name_en": "Azure Lake",
+    "biome": "lake_wetland",
+    "description": "ทะเลสาบน้ำใสที่มีถ้ำใต้น้ำและเกาะเล็ก ๆ ระดับน้ำเปลี่ยนตามสภาพอากาศ",
+    "level_range": [
+      8,
+      26
+    ],
+    "recommended_badge": 1,
+    "weather": [
+      "clear",
+      "rain",
+      "storm"
+    ],
+    "connections": [
+      "LOC02",
+      "LOC05",
+      "LOC06"
+    ],
+    "landmarks": [
+      "ท่าเรือประมง",
+      "เกาะกระจก",
+      "ถ้ำกระแสน้ำ"
+    ],
+    "map": "assets/maps/azure-lake.json",
+    "tileset": "assets/tilesets/lake.png"
+  },
+  {
+    "id": "REG04",
+    "habitat": "Thunder Plains",
+    "name_th": "ทุ่งสายฟ้า",
+    "name_en": "Thunder Plains",
+    "biome": "storm_grassland",
+    "description": "ที่ราบสูงซึ่งเกิดพายุไฟฟ้าบ่อยครั้ง เสาหินนำกระแสไฟฟ้าบอกทางไปยังหอคอยเก่า",
+    "level_range": [
+      14,
+      32
+    ],
+    "recommended_badge": 2,
+    "weather": [
+      "clear",
+      "wind",
+      "storm"
+    ],
+    "connections": [
+      "LOC04",
+      "LOC06",
+      "LOC07"
+    ],
+    "landmarks": [
+      "เสาหินสายฟ้า",
+      "หอคอยพายุ",
+      "ร่องรอยอุกกาบาต"
+    ],
+    "map": "assets/maps/thunder-plains.json",
+    "tileset": "assets/tilesets/thunder.png"
+  },
+  {
+    "id": "REG05",
+    "habitat": "Ember Ridge",
+    "name_th": "สันเขาเพลิง",
+    "name_en": "Ember Ridge",
+    "biome": "volcanic_mountain",
+    "description": "แนวภูเขาไฟและเหมืองแร่ร้อนใต้พิภพ มีเส้นทางหลายระดับและห้องแมกมาที่ต้องเตรียมอุปกรณ์",
+    "level_range": [
+      20,
+      40
+    ],
+    "recommended_badge": 3,
+    "weather": [
+      "clear",
+      "heat",
+      "ashfall"
+    ],
+    "connections": [
+      "LOC07",
+      "LOC08",
+      "LOC09"
+    ],
+    "landmarks": [
+      "เหมืองเถ้าดำ",
+      "สะพานลาวา",
+      "ปล่องเพลิง"
+    ],
+    "map": "assets/maps/ember-ridge.json",
+    "tileset": "assets/tilesets/volcano.png"
+  },
+  {
+    "id": "REG06",
+    "habitat": "Frostpeak",
+    "name_th": "ยอดเขาเหมันต์",
+    "name_en": "Frostpeak",
+    "biome": "snow_mountain",
+    "description": "เทือกเขาหิมะที่มีพายุหิมะและวิหารน้ำแข็งโบราณ ผู้เดินทางต้องเตรียมเสื้อกันหนาวและเสบียง",
+    "level_range": [
+      26,
+      48
+    ],
+    "recommended_badge": 4,
+    "weather": [
+      "clear",
+      "snow",
+      "blizzard"
+    ],
+    "connections": [
+      "LOC08",
+      "LOC09",
+      "LOC10"
+    ],
+    "landmarks": [
+      "หมู่บ้านหิมะ",
+      "ธารน้ำแข็ง",
+      "วิหารผลึก"
+    ],
+    "map": "assets/maps/frostpeak.json",
+    "tileset": "assets/tilesets/snow.png"
+  }
+]
