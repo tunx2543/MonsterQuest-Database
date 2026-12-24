@@ -3,48 +3,52 @@
 Research updated: 2026-12-24
 
 ## Production rules
-- Target style: original 16x16 top-down pixel-art RPG, crisp pixels, one coherent palette per region.
+- Target style: original 16x16 top-down pixel-art RPG, crisp pixels, coherent palette per region.
 - Use actual creator-supplied PNG files and editable Tiled maps. No code-generated drawing, AI-generated images, ripped Pokémon art, or unlicensed commercial assets.
 - Preserve original readme/license. Do not redistribute raw asset packs as a standalone download.
-- Status below is research/selection only. **No asset ZIP/PNG has yet been downloaded into this repository or imported into Phaser.**
+- **No asset ZIP/PNG has been downloaded into this repository or imported into Phaser yet.** A source listing is not proof that files are integrated.
 
-## Primary world family candidate — reodesuxz (16x16, free commercial use)
+## Approved free overworld candidate — Puny World 16x16 by Shade
 
-Creator listings state that the packs are free for personal and commercial projects, require no attribution, prohibit reselling/redistributing raw files, support Tiled/Phaser, and disclose that no generative AI was used.
+Original creator page: https://merchant-shade.itch.io/16x16-puny-world
 
-1. Forest and Village: https://reodesuxz.itch.io/free-pixel-top-down-forest-and-village-tileset-16x16
-   - 129 tiles/sprites: grass, tall grass, dirt, sand, cobblestone, 3-frame animated water, shore edges, bridges, house pieces, trees, plants, props, villagers and animals.
-   - Includes transparent PNGs, spritesheet JSON and a sample village scene.
-   - Planned use: starter village outskirts and first meadow route.
-2. Winter Forest Village: https://reodesuxz.itch.io/free-pixel-top-down-winter-forest-village-tileset-16x16
-   - 181 sprites: snow/ice terrain, frozen pond, cabins, market, winter props, villagers/animals and sample scene.
-   - Planned use: late-game snow region.
-3. Desert Town and Oasis: https://reodesuxz.itch.io/free-pixel-top-down-desert-town-and-oasis-tileset-16x16
-   - 97 tiles/sprites: sand, dunes, adobe buildings, bazaar, oasis, pyramid, props, villagers, camel, scorpion, sand snake, vulture, lizard and donkey.
-   - Includes transparent PNGs, spritesheet JSON, Tiled TSX and sample desert map.
-   - Planned use: desert region.
+- Listing identifies the pack as free and CC0 1.0 Universal. Commercial use and modification are allowed; attribution is optional.
+- Creator listing says no generative AI was used.
+- Includes 16x16 grass/terrain, trees, elevation, dirt paths, animated river/sea, buildings, resource nodes, and sample Tiled JSON/TMJ maps.
+- The listing exposes two free downloads: `PUNY_WORLD_v1.zip` (109 kB) and `punyworld-overworld-tileset.png` (98 kB).
+- Planned use: first playable overworld prototype (Verdant Village + Meadow Route), subject to inspection of the downloaded archive and map compatibility.
 
-Use these as a candidate family, but inspect the actual downloads side by side before combining. Same creator and tile size do not automatically guarantee every pack version uses identical palettes/outline weights.
+License reference: https://creativecommons.org/publicdomain/zero/1.0/
 
-## Alternative world family
-- Puny World 16x16 by Shade: https://merchant-shade.itch.io/16x16-puny-world
-- CC0 1.0 Universal according to the creator listing; creator says no generative AI was used.
-- Includes terrain, trees, elevation, dirt paths, animated river/sea, buildings, resource nodes and sample Tiled JSON/TMJ maps.
-- Use as an alternative full overworld art direction, not as loose tiles mixed into the reodesuxz family without palette/outline compatibility review.
+## Other free candidates — not yet approved for integration
+
+1. Mini Meadow — 16x16 Pixel-Art Tileset (CC0): https://myobln.itch.io/game-assets
+   - Listing states 75 tiles, ground variants, 4-frame water, shore transitions, props, sample scene, manifest and CC0-1.0.
+   - Candidate for nature details only after checking the actual PNGs and ensuring the visual style matches Puny World.
+2. Wheatfields Tileset: https://getassetpack.com/asset/oga-wheatfields-tileset
+   - Listed as free, CC0, 16x16, top-down; includes field, trees, ocean, houses and paths.
+   - Creator warns that some tiles may be rough or repetitive. Do not use without visual QA.
+3. Wafu Town 16x16: https://keimori-lab.itch.io/wafu-town-16x16-tileset
+   - Listing says CC0 and includes a small Japanese-town tileset and Tiled TSX.
+   - The creator discloses AI-assisted/code-generated graphics; **excluded** under the project's no-code-drawn-art requirement.
+
+## Explicitly rejected — do not ask the user to pay
+
+- Mossvale 16x16 Tileset: https://kestrelwick.itch.io/mossvale-16x16-tileset
+  - Despite a CC0 license, the current listing requires a minimum purchase of **US$5.99**. Not suitable for this free-only project.
+- reodesuxz Forest and Village / Desert Town / Winter Forest packs:
+  - The listings say "Name your own price", but this may lead to a purchase/payment screen depending on the user's flow. Do not rely on them or ask the user to pay. Use only if a clearly visible $0/no-payment download is available to the user.
+- TheTogi Starter Village and Pixel Dungeon:
+  - Excluded because the creator discloses AI-assisted procedural/code art; Pixel Dungeon is also paid.
 
 ## Monster and character references (not approved as final roster assets)
+
 - Monster Anim Pack by Cole Foster: https://colefoster.itch.io/monster-anim-pack
   - CC0, 8 monsters, four directions, idle/walk/attack/hurt/death, 64x64 cells, PNG/Aseprite/atlas JSON.
   - Creator says art is rendered by original Python drawing code. Excluded from production because Monster Quest requires actual authored pixel-art assets, not code-drawn art. Technical reference only.
 - N3XUS Starter FREE: https://samura133.itch.io/n3xus-starter-free
   - Free commercial use with required credit; 4 heroes, 3 pets, 1 mount and 6 animated monsters with Aseprite JSON.
-  - Different 32x32/32x64 style/scale. Do not mix into the 16x16 overworld until visual review; license file must be retained if selected.
-
-## Excluded from production
-- TheTogi Starter Village: https://thetogi.itch.io/starter-village-top-down-rpg-pack
-  - Has broad world coverage (village, interiors, harbor, castle, graveyard, desert and winter) and Tiled maps, but creator discloses AI-assisted procedural code art. Excluded under the no-code-drawn-art requirement. Reference only.
-- TheTogi Pixel Dungeon: https://thetogi.itch.io/pixel-dungeon-tileset-vol1
-  - Strong cave/dungeon map data and animations, but creator discloses procedural code art assisted by an LLM and the full pack is paid. Excluded from production. Need a hand-authored licensed cave set.
+  - Different 32x32/32x64 style/scale. Do not mix into the 16x16 overworld until visual review; retain license if selected.
 
 ## Pending asset gaps
 - Player hero sheet: 16x16 or consistent 32x32 family, four directions, idle/walk.
@@ -55,7 +59,7 @@ Use these as a candidate family, but inspect the actual downloads side by side b
 - UI icons, battle effects, capture animation, music and SFX with verified licenses.
 
 ## Import checklist
-- Download from creator's original listing, not scraped sprite sites.
+- Download from the creator's original listing, not scraped sprite sites.
 - Keep original archive, README and license.
 - Record creator, URL, license, download date, changes and destination path.
 - Inspect dimensions, transparency, native tile size, palette, sprite baseline, animation frame order and Tiled metadata.
