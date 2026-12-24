@@ -7,6 +7,7 @@ export class WorldScene extends Phaser.Scene {
   private player!: Phaser.Physics.Arcade.Sprite;
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
+  private obstacles?: Phaser.Tilemaps.TilemapLayer;
   private held = new Set<Direction>();
   private moveCooldown = 0;
 
@@ -17,16 +18,17 @@ export class WorldScene extends Phaser.Scene {
     const tiles = map.addTilesetImage("verdant-meadow", "world-tiles");
     if (!tiles) throw new Error("Tileset 'verdant-meadow' is missing from the map.");
     const ground = map.createLayer("Ground", tiles, 0, 0);
-    const obstacles = map.createLayer("Obstacles", tiles, 0, 0);
+    this.obstacles = map.createLayer("Obstacles", tiles, 0, 0) ?? undefined;
     if (!ground) throw new Error("Map layer Ground is missing.");
-    obstacles?.setCollisionByProperty({ collides: true });
+    if (!this.obstacles) throw new Error("Map layer Obstacles is missing.");
+    this.obstacles.setCollisionByProperty({ collides: true });
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 
     const saved = loadSave();
     this.player = this.physics.add.sprite(saved.player.x, saved.player.y, "player", 0);
     this.player.setSize(18, 14).setOffset(7, 16);
     this.player.setDepth(10);
-    if (obstacles) this.physics.add.collider(this.player, obstacles);
+    this.physics.add.collider(this.player, this.obstacles);
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
     this.cameras.main.setZoom(2);
@@ -75,8 +77,20 @@ export class WorldScene extends Phaser.Scene {
     this.player.setFrame(vector.frame);
     const nextX = this.player.x + vector.x;
     const nextY = this.player.y + vector.y;
-    const blocked = this.physics.overlapRect(nextX - 7, nextY - 5, 14, 10, true, true).some((body) => body.gameObject !== this.player);
-    if (!blocked) {
+
+    // Grid movement is discrete, so test the four feet/body corners against Tiled collision
+    // properties explicitly instead of relying only on Arcade's velocity-based collider.
+    const samples = [
+      [nextX - 7, nextY - 5], [nextX + 7, nextY - 5],
+      [nextX - 7, nextY + 5], [nextX + 7, nextY + 5],
+    ];
+    const blockedByTile = samples.some(([x, y]) =>
+      this.obstacles?.getTileAtWorldXY(x, y, true)?.collides === true
+    );
+    const blockedByBody = this.physics.overlapRect(nextX - 7, nextY - 5, 14, 10, true, true)
+      .some((body) => body.gameObject !== this.player);
+
+    if (!blockedByTile && !blockedByBody) {
       this.player.setPosition(nextX, nextY);
       this.savePosition();
     }
