@@ -23,6 +23,10 @@ jobs:
             unzip -o PUNY_WORLD_READY_FOR_GITHUB.zip -d public/assets
             rm PUNY_WORLD_READY_FOR_GITHUB.zip
           fi
+          if [ -f PUNY_WORLD_v1.zip ]; then
+            unzip -o PUNY_WORLD_v1.zip -d public/assets
+            rm PUNY_WORLD_v1.zip
+          fi
           if [ -f Puny-Characters.zip ]; then
             unzip -o Puny-Characters.zip -d public/assets
             rm Puny-Characters.zip
