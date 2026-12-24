@@ -21,8 +21,8 @@ export class BootScene extends Phaser.Scene {
     this.load.json("npcs", DB + "npcs.json");
     this.load.json("monsterEcology", DB + "monster_ecology.json");
 
-    this.load.spritesheet("player", ASSETS + "sprites/player.png", { frameWidth: 32, frameHeight: 32 });
-    this.load.spritesheet("npc", ASSETS + "sprites/npc.png", { frameWidth: 32, frameHeight: 32 });
+    this.load.spritesheet("player", ASSETS + "sprites/player.png", { frameWidth: 16, frameHeight: 16 });
+    this.load.spritesheet("npc", ASSETS + "sprites/npc.png", { frameWidth: 16, frameHeight: 16 });
     this.load.image("world-tiles", ASSETS + "tilesets/punyworld-overworld-tileset.png");
     this.load.tilemapTiledJSON("world-map", ASSETS + "maps/punyworld/verdant-village.json");
 
