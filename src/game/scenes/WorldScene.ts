@@ -18,15 +18,18 @@ export class WorldScene extends Phaser.Scene {
     const tiles = map.addTilesetImage("punyworld-overworld", "world-tiles");
     if (!tiles) throw new Error("Tileset 'punyworld-overworld' is missing from the map.");
 
-    const ground = map.createLayer("Ground", tiles, 0, 0);
-    const objects = map.createLayer("Objects", tiles, 0, 0);
+    // Support both the project's named layers and the original Puny World sample-map layers.
+    const ground = map.createLayer("Ground", tiles, 0, 0)
+      ?? map.createLayer("Tile Layer 1", tiles, 0, 0);
+    const objects = map.createLayer("Objects", tiles, 0, 0)
+      ?? map.createLayer("Tile Layer 2", tiles, 0, 0);
     this.obstacles = map.createLayer("Collision", tiles, 0, 0) ?? undefined;
-    if (!ground || !objects || !this.obstacles) {
-      throw new Error("Puny World map is missing Ground, Objects or Collision layer.");
+    if (!ground) throw new Error("Puny World map has no ground tile layer.");
+    if (objects) objects.setDepth(2);
+    if (this.obstacles) {
+      this.obstacles.setVisible(false);
+      this.obstacles.setCollisionByProperty({ collides: true });
     }
-    objects.setDepth(2);
-    this.obstacles.setVisible(false);
-    this.obstacles.setCollisionByProperty({ collides: true });
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 
     const saved = loadSave();
@@ -36,12 +39,12 @@ export class WorldScene extends Phaser.Scene {
     this.player = this.physics.add.sprite(spawn.x, spawn.y, "player", 0);
     this.player.setSize(18, 14).setOffset(7, 16);
     this.player.setDepth(10);
-    this.physics.add.collider(this.player, this.obstacles);
+    if (this.obstacles) this.physics.add.collider(this.player, this.obstacles);
 
-    // Roofs and upper building details render over the player, as in classic top-down RPGs.
-    const above = map.createLayer("Above_Player", tiles, 0, 0);
-    if (!above) throw new Error("Map layer Above_Player is missing.");
-    above.setDepth(20);
+    // Original sample maps use generic Tiled layer names; render their third layer above the player.
+    const above = map.createLayer("Above_Player", tiles, 0, 0)
+      ?? map.createLayer("Tile Layer 3", tiles, 0, 0);
+    if (above) above.setDepth(20);
 
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
