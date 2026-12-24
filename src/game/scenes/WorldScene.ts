@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { loadSave, saveGame } from "../systems/SaveSystem";
 
 type Direction = "up" | "down" | "left" | "right";
 
@@ -8,7 +9,6 @@ export class WorldScene extends Phaser.Scene {
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private held = new Set<Direction>();
   private moveCooldown = 0;
-  private facing: Direction = "down";
 
   constructor() { super("WorldScene"); }
 
@@ -22,7 +22,8 @@ export class WorldScene extends Phaser.Scene {
     obstacles?.setCollisionByProperty({ collides: true });
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 
-    this.player = this.physics.add.sprite(96, 96, "player", 0);
+    const saved = loadSave();
+    this.player = this.physics.add.sprite(saved.player.x, saved.player.y, "player", 0);
     this.player.setSize(18, 14).setOffset(7, 16);
     this.player.setDepth(10);
     if (obstacles) this.physics.add.collider(this.player, obstacles);
@@ -40,10 +41,13 @@ export class WorldScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.game.events.off("move-start", this.onMoveStart, this);
       this.game.events.off("move-stop", this.onMoveStop, this);
+      this.game.events.off("interact", this.interact, this);
+      this.game.events.off("open-menu", this.openMenu, this);
+      this.game.events.off("toggle-sound", this.toggleSound, this);
+      this.savePosition();
     });
     this.game.events.emit("assets-ready");
     this.game.events.emit("save-status", "โลกพร้อมแล้ว");
-    this.loadSavedPosition();
   }
 
   update(_time: number, delta: number) {
@@ -68,12 +72,14 @@ export class WorldScene extends Phaser.Scene {
       right: { x: 16, y: 0, frame: 8 }, up: { x: 0, y: -16, frame: 12 },
     };
     const vector = vectors[direction];
-    this.facing = direction;
     this.player.setFrame(vector.frame);
     const nextX = this.player.x + vector.x;
     const nextY = this.player.y + vector.y;
     const blocked = this.physics.overlapRect(nextX - 7, nextY - 5, 14, 10, true, true).some((body) => body.gameObject !== this.player);
-    if (!blocked) this.player.setPosition(nextX, nextY);
+    if (!blocked) {
+      this.player.setPosition(nextX, nextY);
+      this.savePosition();
+    }
     this.moveCooldown = 135;
   }
 
@@ -83,12 +89,14 @@ export class WorldScene extends Phaser.Scene {
   private openMenu() { this.game.events.emit("save-status", "เมนูเกม — ระบบทีมและกระเป๋าจะเพิ่มในขั้นถัดไป"); }
   private toggleSound() { this.game.events.emit("save-status", "ระบบเสียงจะเปิดใช้เมื่อเพิ่มไฟล์เสียงจริง"); }
 
-  private loadSavedPosition() {
+  private savePosition() {
     try {
-      const saved = localStorage.getItem("monster-quest-save");
-      if (!saved) return;
-      const position = JSON.parse(saved) as { x: number; y: number };
-      if (Number.isFinite(position.x) && Number.isFinite(position.y)) this.player.setPosition(position.x, position.y);
-    } catch { /* Ignore invalid local save data. */ }
+      const save = loadSave();
+      save.player = { x: this.player.x, y: this.player.y, map: "verdant-meadow" };
+      saveGame(save);
+      this.game.events.emit("save-status", "บันทึกตำแหน่งแล้ว");
+    } catch {
+      this.game.events.emit("save-status", "บันทึกไม่ได้ — ตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์");
+    }
   }
 }
