@@ -10,6 +10,11 @@ export class BootScene extends Phaser.Scene {
     this.load.json("elements", DB + "elements.json");
     this.load.json("skills", DB + "skills.json");
     this.load.json("evolutions", DB + "evolutions.json");
+    this.load.json("regions", DB + "regions.json");
+    this.load.json("locations", DB + "locations.json");
+    this.load.json("encounters", DB + "encounters.json");
+    this.load.json("characters", DB + "characters.json");
+    this.load.json("npcs", DB + "npcs.json");
 
     // Real pixel-art files belong here. No placeholder graphics are generated in code.
     this.load.spritesheet("player", "/assets/sprites/player.png", { frameWidth: 32, frameHeight: 32 });
@@ -28,7 +33,12 @@ export class BootScene extends Phaser.Scene {
     const elements = this.cache.json.get("elements") as unknown[];
     const skills = this.cache.json.get("skills") as unknown[];
     const evolutions = this.cache.json.get("evolutions") as unknown[];
-    this.registry.set("database", { monsters, elements, skills, evolutions });
+    const regions = this.cache.json.get("regions") as unknown[];
+    const locations = this.cache.json.get("locations") as unknown[];
+    const encounters = this.cache.json.get("encounters") as unknown[];
+    const characters = this.cache.json.get("characters") as unknown[];
+    const npcs = this.cache.json.get("npcs") as unknown[];
+    this.registry.set("database", { monsters, elements, skills, evolutions, regions, locations, encounters, characters, npcs });
     if (!this.textures.exists("player") || !this.cache.tilemap.exists("world-map")) return;
     this.scene.start("WorldScene");
   }
