@@ -1,0 +1,92 @@
+[
+  {
+    "id": "LOC01",
+    "name_th": "หมู่บ้านเริ่มต้น",
+    "name_en": "Firstlight Village",
+    "type": "town",
+    "region_id": "REG02",
+    "description": "จุดเริ่มต้นของผู้ฝึกมอนสเตอร์ มีบ้านผู้เล่น ห้องวิจัย และศูนย์พักฟื้น",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC02",
+    "name_th": "เมืองทุ่งดาว",
+    "name_en": "Starfield Town",
+    "type": "town",
+    "region_id": "REG02",
+    "description": "เมืองเกษตรที่มีตลาด ร้านอุปกรณ์ และสนามประลองมือใหม่",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC03",
+    "name_th": "ทางเดินรากไม้",
+    "name_en": "Rootway Trail",
+    "type": "route",
+    "region_id": "REG01",
+    "description": "เส้นทางป่าเชื่อมหมู่บ้านกับทุ่งหญ้า มีจุดเก็บสมุนไพร",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC04",
+    "name_th": "ค่ายผู้พิทักษ์",
+    "name_en": "Ranger Outpost",
+    "type": "outpost",
+    "region_id": "REG01",
+    "description": "ฐานเจ้าหน้าที่สำรวจและภารกิจช่วยเหลือมอนสเตอร์",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC05",
+    "name_th": "ท่าเรืออาซูร์",
+    "name_en": "Azure Harbor",
+    "type": "town",
+    "region_id": "REG03",
+    "description": "เมืองท่าที่มีเรือไปเกาะและศูนย์วิจัยระบบนิเวศน้ำ",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC06",
+    "name_th": "ถ้ำกระแสน้ำ",
+    "name_en": "Current Cave",
+    "type": "dungeon",
+    "region_id": "REG03",
+    "description": "ดันเจียนหลายชั้น มีทางน้ำไหลและประตูที่เปิดตามระดับน้ำ",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC07",
+    "name_th": "สถานีสายฟ้า",
+    "name_en": "Stormwatch Station",
+    "type": "outpost",
+    "region_id": "REG04",
+    "description": "สถานีตรวจวัดพายุและจุดพักก่อนข้ามที่ราบ",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC08",
+    "name_th": "เมืองเหมืองอัคนี",
+    "name_en": "Cinderforge City",
+    "type": "town",
+    "region_id": "REG05",
+    "description": "เมืองช่างตีเหล็กและเหมืองแร่ สร้างอุปกรณ์เดินทางทนความร้อน",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC09",
+    "name_th": "ปล่องเพลิงลึก",
+    "name_en": "Deep Ember Crater",
+    "type": "dungeon",
+    "region_id": "REG05",
+    "description": "พื้นที่ท้ายเกมที่มีแมกมาและมอนสเตอร์ธาตุไฟ/หิน",
+    "unlock": "story_progression"
+  },
+  {
+    "id": "LOC10",
+    "name_th": "หมู่บ้านยอดหิมะ",
+    "name_en": "Frostpeak Village",
+    "type": "town",
+    "region_id": "REG06",
+    "description": "ชุมชนบนภูเขาที่เป็นประตูสู่วิหารผลึก",
+    "unlock": "story_progression"
+  }
+]
