@@ -15,6 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract uploaded game asset bundles
+        shell: bash
+        run: |
+          if [ -f PUNY_WORLD_READY_FOR_GITHUB.zip ]; then
+            unzip -o PUNY_WORLD_READY_FOR_GITHUB.zip -d public/assets
+            rm PUNY_WORLD_READY_FOR_GITHUB.zip
+          fi
+          if [ -f PUNY_CHARACTERS_READY_FOR_GITHUB.zip ]; then
+            unzip -o PUNY_CHARACTERS_READY_FOR_GITHUB.zip -d public/assets
+            rm PUNY_CHARACTERS_READY_FOR_GITHUB.zip
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
