@@ -7,3 +7,12 @@
   cursor: pointer;
   touch-action: manipulation;
 }
+
+#pokemon-cheat-panel .cheat-spawn{grid-column:1/-1;display:grid;gap:8px;margin-top:10px;padding:12px;border:1px solid #668878;border-radius:12px;background:#0b1d17}
+#pokemon-cheat-panel .cheat-spawn strong{font-size:16px;color:#ffe39a}
+#pokemon-cheat-panel .cheat-spawn label{display:grid;gap:4px;color:#e4efdf;font-size:12px;font-weight:700}
+#pokemon-cheat-panel .cheat-spawn input[type=number]{width:100%;min-height:40px;box-sizing:border-box;border:1px solid #78988a;border-radius:8px;background:#f7f7ed;color:#18251e;padding:8px 10px;font:700 16px system-ui,sans-serif}
+#pokemon-cheat-panel .cheat-spawn .cheat-shiny{display:flex;align-items:center;gap:8px;font-size:14px}
+#pokemon-cheat-panel .cheat-spawn .cheat-shiny input{width:18px;height:18px;accent-color:#e7c66a}
+#pokemon-cheat-panel .cheat-spawn small{color:#b7cbbd;font-size:11px;line-height:1.45}
+#pokemon-cheat-panel button.primary{grid-column:1/-1;background:#9a6b24}
