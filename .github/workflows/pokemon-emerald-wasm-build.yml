@@ -17,11 +17,12 @@ permissions:
 
 concurrency:
   group: pokemon-emerald-wasm-build
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build-wasm:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Check out repository and engine submodule
         uses: actions/checkout@v4
@@ -37,6 +38,14 @@ jobs:
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+
+      - name: Cache compiled WebAssembly objects and generated assets
+        uses: actions/cache@v4
+        with:
+          path: |
+            engine/pokeemerald-wasm/build/wasm/obj
+            engine/pokeemerald-wasm/build/assets
+          key: ${{ runner.os }}-pokemon-emerald-${{ hashFiles('engine/pokeemerald-wasm/**') }}
 
       - name: Apply mobile fullscreen frontend enhancements
         run: |
@@ -58,7 +67,7 @@ jobs:
           clang --version
           wasm-ld --version
           uv --version
-          make wasm -j2
+          make wasm -j"$(nproc)"
           test -s build/wasm/pokeemerald.wasm
           ls -lh build/wasm/pokeemerald.wasm
 
