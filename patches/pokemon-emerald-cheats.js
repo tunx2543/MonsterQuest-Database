@@ -115,8 +115,8 @@
         result.textContent = 'เพิ่มจำนวนไอเทมที่มีอยู่ในกระเป๋าแล้ว';
       } else if (action === 'speed1' || action === 'speed2' || action === 'speed4') {
         const value = action === 'speed1' ? 1 : action === 'speed2' ? 2 : 4;
-        const button = document.querySelector(`[data-speed="${value}"]`);
-        if (button) button.click();
+        const button = document.querySelector(`[data-speed="${value === 4 ? 2 : value}"]`);
+        if (button) { button.click(); if (value === 4) button.click(); }
         result.textContent = `ปรับความเร็วเป็น ${value} เท่าแล้ว`;
       }
     } catch (error) {
