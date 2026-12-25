@@ -12,6 +12,7 @@ on:
       - "patches/pokemon-emerald-mobile.*"
       - "patches/pokemon-emerald-cheats.*"
       - "patches/monster-quest-cheats.c"
+      - "patches/monster-quest-cheats.c"
       - "patches/pokemon-emerald-starter-palette-tune.py"
       - ".github/workflows/pokemon-emerald-wasm-build.yml"
 
@@ -125,7 +126,8 @@ jobs:
           SITE_DIR="../../pokemon-emerald-site"
           mkdir -p "$SITE_DIR/build/wasm"
           cp web/index.html "$SITE_DIR/index.html"
-          cp -R web "$SITE_DIR/web"
+          mkdir -p "$SITE_DIR/web"
+          cp -R web/. "$SITE_DIR/web/"
           cp build/wasm/pokeemerald.wasm "$SITE_DIR/build/wasm/pokeemerald.wasm"
           python3 - <<'PY'
           from pathlib import Path
@@ -143,6 +145,8 @@ jobs:
             echo "Browser site is already up to date"
           else
             git commit -m "Publish playable Pokémon Emerald browser build"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
