@@ -45,9 +45,13 @@
     </div>
     <div class="cheat-spawn">
       <strong>เสกโปเกมอน</strong>
-      <label>หมายเลขโปเกมอน (1–386)
-        <input id="cheat-species" type="number" min="1" max="386" value="25" inputmode="numeric">
+      <label>ค้นหาโปเกมอนจากชื่อหรือหมายเลข
+        <input id="cheat-pokemon-search" type="search" placeholder="พิมพ์ชื่อ เช่น Pikachu หรือ 25" autocomplete="off">
       </label>
+      <label>เลือกโปเกมอน (Gen 1–3)
+        <select id="cheat-species" size="6" aria-label="รายการโปเกมอน"></select>
+      </label>
+      <small id="cheat-pokemon-count">กำลังโหลดรายชื่อโปเกมอน…</small>
       <label>เลเวล (1–100)
         <input id="cheat-level" type="number" min="1" max="100" value="10" inputmode="numeric">
       </label>
@@ -60,6 +64,41 @@
   `;
   shell.append(panel);
   const result = panel.querySelector('#pokemon-cheat-result');
+  const speciesSelect = panel.querySelector('#cheat-species');
+  const speciesSearch = panel.querySelector('#cheat-pokemon-search');
+  const speciesCount = panel.querySelector('#cheat-pokemon-count');
+  const fallbackPokemon = [
+    [1,'Bulbasaur'],[2,'Ivysaur'],[3,'Venusaur'],[4,'Charmander'],[5,'Charmeleon'],[6,'Charizard'],
+    [7,'Squirtle'],[8,'Wartortle'],[9,'Blastoise'],[25,'Pikachu'],[26,'Raichu'],
+    [133,'Eevee'],[150,'Mewtwo'],[151,'Mew'],[152,'Chikorita'],[155,'Cyndaquil'],[158,'Totodile'],
+    [252,'Treecko'],[253,'Grovyle'],[254,'Sceptile'],[255,'Torchic'],[256,'Combusken'],[257,'Blaziken'],
+    [258,'Mudkip'],[259,'Marshtomp'],[260,'Swampert'],[280,'Ralts'],[300,'Skitty'],[359,'Absol'],
+    [376,'Metagross'],[380,'Latias'],[381,'Latios'],[382,'Kyogre'],[383,'Groudon'],[384,'Rayquaza'],
+    [385,'Jirachi'],[386,'Deoxys']
+  ];
+  let pokemonCatalog = fallbackPokemon;
+  function renderPokemonOptions(query = '') {
+    const q = query.trim().toLowerCase();
+    const matches = pokemonCatalog.filter(([id, name]) => !q || String(id).includes(q) || name.toLowerCase().includes(q));
+    speciesSelect.replaceChildren(...matches.map(([id, name]) => {
+      const option = document.createElement('option');
+      option.value = String(id);
+      option.textContent = '#' + String(id).padStart(3, '0') + ' — ' + name;
+      return option;
+    }));
+    if (matches.some(([id]) => id === 25)) speciesSelect.value = '25';
+    else if (matches.length) speciesSelect.selectedIndex = 0;
+    speciesCount.textContent = 'พบ ' + matches.length + ' ตัว จาก ' + pokemonCatalog.length + ' ตัว';
+  }
+  renderPokemonOptions();
+  fetch('https://pokeapi.co/api/v2/pokemon-species?limit=386', { cache: 'force-cache' })
+    .then(response => { if (!response.ok) throw new Error('catalog unavailable'); return response.json(); })
+    .then(data => {
+      pokemonCatalog = data.results.map((item, index) => [index + 1, item.name.replace(/-/g, ' ').replace(/\\b\\w/g, letter => letter.toUpperCase())]);
+      renderPokemonOptions(speciesSearch.value);
+    })
+    .catch(() => { speciesCount.textContent = 'รายชื่อพื้นฐานพร้อมใช้งาน (' + pokemonCatalog.length + ' ตัว)'; });
+  speciesSearch.addEventListener('input', () => renderPokemonOptions(speciesSearch.value));
 
   function views() {
     const game = window.pokeemerald;
@@ -133,10 +172,10 @@
         const game = window.pokeemerald;
         const spawn = game?.instance?.exports?.MonsterQuestSpawnPokemon;
         if (typeof spawn !== 'function') throw new Error('ระบบเสกโปเกมอนยังไม่พร้อม กรุณารออัปเดตเกมใหม่');
-        const species = Number(panel.querySelector('#cheat-species').value);
+        const species = Number(speciesSelect.value);
         const level = Number(panel.querySelector('#cheat-level').value);
         const shiny = panel.querySelector('#cheat-shiny').checked ? 1 : 0;
-        if (!Number.isInteger(species) || species < 1 || species > 386) throw new Error('กรุณาใส่หมายเลขโปเกมอน 1–386');
+        if (!Number.isInteger(species) || species < 1 || species > 386) throw new Error('กรุณาเลือกโปเกมอนจากรายการ');
         if (!Number.isInteger(level) || level < 1 || level > 100) throw new Error('กรุณาใส่เลเวล 1–100');
         const code = spawn(species, level, shiny);
         if (code === 0) result.textContent = 'เสกสำเร็จ! เพิ่มเข้าทีมแล้ว อย่าลืมบันทึกเกม';
