@@ -1,0 +1,72 @@
+name: Build Pokémon Emerald WebAssembly
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/pokemon-emerald-wasm-integration
+    paths:
+      - "engine/pokeemerald-wasm"
+      - ".gitmodules"
+      - ".github/workflows/pokemon-emerald-wasm-build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pokemon-emerald-wasm-build
+  cancel-in-progress: true
+
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository and engine submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld libpng-dev pkg-config python3
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Build Pokémon Emerald WebAssembly
+        working-directory: engine/pokeemerald-wasm
+        run: |
+          clang --version
+          wasm-ld --version
+          uv --version
+          make wasm -j2
+          test -s build/wasm/pokeemerald.wasm
+          ls -lh build/wasm/pokeemerald.wasm
+
+      - name: Check browser frontend is served
+        working-directory: engine/pokeemerald-wasm
+        shell: bash
+        run: |
+          set -euo pipefail
+          node web/server.mjs > /tmp/pokeemerald-wasm-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/ > /tmp/pokeemerald-index.html; then
+              break
+            fi
+            sleep 1
+          done
+          grep -q 'id="screen"' /tmp/pokeemerald-index.html
+          curl --fail --silent --head http://127.0.0.1:8000/build/wasm/pokeemerald.wasm
+
+      - name: Upload WASM build artifact for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokemon-emerald-wasm-${{ github.sha }}
+          path: engine/pokeemerald-wasm/build/wasm/pokeemerald.wasm
+          if-no-files-found: error
+          retention-days: 7
