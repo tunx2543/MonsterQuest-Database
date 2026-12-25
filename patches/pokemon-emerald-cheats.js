@@ -34,7 +34,7 @@
   panel.setAttribute('aria-label', 'เมนูสูตรโกง');
   panel.innerHTML = `
     <h2>เมนูสูตรโกง</h2>
-    <p>สูตรจะปรับข้อมูลในหน่วยความจำเกม ใช้เมนูบันทึกในเกมหลังเปิดสูตร เพื่อเก็บผลลงเซฟ</p>
+    <p>สูตรจะปรับข้อมูลในเกม หลังเสกโปเกมอนหรือเพิ่มเงิน ให้บันทึกเกมจากเมนูในเกมเพื่อเก็บผลลงเซฟ</p>
     <div class="cheat-actions">
       <button data-cheat="money">เงินเต็ม 9,999</button>
       <button data-cheat="balls">โปเกบอล 99 ลูก</button>
@@ -42,8 +42,20 @@
       <button data-cheat="speed2">เร่งเกม 2 เท่า</button>
       <button data-cheat="speed4">เร่งเกม 4 เท่า</button>
       <button data-cheat="speed1">ความเร็วปกติ</button>
-      <button class="close" data-cheat="close">ปิดเมนู</button>
     </div>
+    <div class="cheat-spawn">
+      <strong>เสกโปเกมอน</strong>
+      <label>หมายเลขโปเกมอน (1–386)
+        <input id="cheat-species" type="number" min="1" max="386" value="25" inputmode="numeric">
+      </label>
+      <label>เลเวล (1–100)
+        <input id="cheat-level" type="number" min="1" max="100" value="10" inputmode="numeric">
+      </label>
+      <label class="cheat-shiny"><input id="cheat-shiny" type="checkbox"> เสกสี Shiny</label>
+      <button class="primary" data-cheat="spawn">เสกโปเกมอนเข้าทีม / กล่อง PC</button>
+      <small>ตัวอย่าง: 1 Bulbasaur · 25 Pikachu · 252 Treecko · 255 Torchic · 258 Mudkip</small>
+    </div>
+    <button class="close" data-cheat="close">ปิดเมนู</button>
     <output id="pokemon-cheat-result" aria-live="polite"></output>
   `;
   shell.append(panel);
@@ -117,6 +129,22 @@
         fillPocket(0x690, 64, 99);
         fillPocket(0x790, 46, 999);
         result.textContent = 'เพิ่มจำนวนไอเทมที่มีอยู่ในกระเป๋าแล้ว';
+      } else if (action === 'spawn') {
+        const game = window.pokeemerald;
+        const spawn = game?.instance?.exports?.MonsterQuestSpawnPokemon;
+        if (typeof spawn !== 'function') throw new Error('ระบบเสกโปเกมอนยังไม่พร้อม กรุณารออัปเดตเกมใหม่');
+        const species = Number(panel.querySelector('#cheat-species').value);
+        const level = Number(panel.querySelector('#cheat-level').value);
+        const shiny = panel.querySelector('#cheat-shiny').checked ? 1 : 0;
+        if (!Number.isInteger(species) || species < 1 || species > 386) throw new Error('กรุณาใส่หมายเลขโปเกมอน 1–386');
+        if (!Number.isInteger(level) || level < 1 || level > 100) throw new Error('กรุณาใส่เลเวล 1–100');
+        const code = spawn(species, level, shiny);
+        if (code === 0) result.textContent = 'เสกสำเร็จ! เพิ่มเข้าทีมแล้ว อย่าลืมบันทึกเกม';
+        else if (code === 1) result.textContent = 'ทีมเต็มแล้ว! ส่งโปเกมอนไปกล่อง PC สำเร็จ อย่าลืมบันทึกเกม';
+        else if (code === 2) throw new Error('ทีมและกล่อง PC เต็ม ไม่สามารถเพิ่มโปเกมอนได้');
+        else if (code === 3) throw new Error('หมายเลขโปเกมอนไม่ถูกต้อง');
+        else if (code === 4) throw new Error('เลเวลไม่ถูกต้อง');
+        else throw new Error('เสกโปเกมอนไม่สำเร็จ รหัส '+code);
       } else if (action === 'speed1' || action === 'speed2' || action === 'speed4') {
         const value = action === 'speed1' ? 1 : action === 'speed2' ? 2 : 4;
         const button = document.querySelector(`[data-speed="${value === 4 ? 2 : value}"]`);
