@@ -1,43 +1,59 @@
 # Pokémon Emerald WebAssembly Integration
 
-This repository is being adapted to use the Pokémon Emerald WebAssembly browser engine as its game runtime.
+This branch tracks the upstream Pokémon Emerald WebAssembly engine as a Git submodule and prepares the existing repository for a controlled migration.
 
-## Upstream engine
+## Selected projects
 
-- Repository: https://github.com/tripplyons/pokeemerald-wasm
-- Local path (Git submodule): `engine/pokeemerald-wasm`
-- Browser frontend: `engine/pokeemerald-wasm/web/`
-- Build target: `make wasm`
-- Local web server: `make serve-wasm`
+- Web engine: [tripplyons/pokeemerald-wasm](https://github.com/tripplyons/pokeemerald-wasm)
+- Thai translation project: [kijtiaskp/pokeemerald-th](https://github.com/kijtiaskp/pokeemerald-th)
 
-The engine is tracked as a Git submodule rather than copied into this repository. This keeps upstream history and ownership intact and avoids overwriting the existing Monster Quest files while the migration is being prepared.
+The web engine recompiles the Pokémon Emerald decompilation to WebAssembly and includes its own browser frontend in `web/`. Its browser UI already includes a 240×160 game canvas, touch D-pad and A/B/Start/Select buttons, speed controls, fullscreen, and save import/export. The engine is not the existing Phaser Monster Quest game.
 
-## Initialize the engine
+## Engine source in this repository
 
-After cloning this repository, initialize its submodule:
+- Git submodule: `engine/pokeemerald-wasm`
+- Pinned upstream commit: `fd83f5b6e609b61b0b10777e32c74343e1a81b41`
+- Browser entry point: `engine/pokeemerald-wasm/web/index.html`
+- Browser runtime: `engine/pokeemerald-wasm/web/app.js`
+- Browser styles: `engine/pokeemerald-wasm/web/style.css`
+- WASM output: `build/wasm/pokeemerald.wasm` (inside the submodule)
+- Upstream build targets: `make wasm` and `make serve-wasm`
+
+Initialize the source after cloning:
 
 ```sh
 git submodule update --init --recursive
 cd engine/pokeemerald-wasm
 ```
 
-Follow the upstream `INSTALL.md` for the required compiler/toolchain dependencies. Then build and run the browser frontend using the upstream instructions:
+Follow upstream `INSTALL.md` for compiler, assembler, Python, and asset-tool dependencies. Build and serve the engine using the upstream Makefile:
 
 ```sh
 make wasm
 make serve-wasm
 ```
 
-The WASM build and browser runtime have not yet been wired into the root Vite/Phaser application or deployed. The existing Monster Quest app and its database remain untouched on this integration branch.
+## Thai translation integration
 
-## Thai language integration
+The Thai project describes roughly 16,300 translated strings, Thai glyph/font generation, Thai vowel/tone-mark positioning, and a BPS patch workflow. It is a separate decompilation/translation pipeline, not a drop-in language pack for the WebAssembly build.
 
-Thai translation source: https://github.com/kijtiaskp/pokeemerald-th
+Important compatibility issue: the Thai project's `rom/` submodule is based on its own `thai-engine` source branch. The WebAssembly port is a different source tree with WASM-specific runtime changes. Simply applying the BPS patch to the WASM output, or copying the patcher HTML into this repository, will not make the WASM game Thai. The required work is to port the Thai engine/font/text changes and translation insertion pipeline onto the WASM source, then rebuild and test the browser version.
 
-That project provides Thai translation data, Thai font/shaping changes, and a BPS patch workflow for a user-owned, compatible Pokémon Emerald ROM. Its patch output is not automatically interchangeable with the WebAssembly engine's generated assets. The Thai engine changes must be ported and verified against the WASM build before claiming the browser game is fully Thai.
+Translation project usage and build notes are documented at https://github.com/kijtiaskp/pokeemerald-th. It requires a user-owned compatible Emerald ROM for its patcher workflow and does not distribute the ROM.
+
+## Current migration status
+
+1. **Source reference added:** complete. The upstream WASM project is pinned as a Git submodule.
+2. **Integration notes added:** complete.
+3. **Root application switch:** not yet done. The root Vite/Phaser application and its current GitHub Pages workflow still build Monster Quest. The workflow has deliberately not been changed to deploy an unbuilt WASM engine.
+4. **WASM build verification:** pending. No successful build artifact has yet been generated in this repository.
+5. **Thai port:** pending. Thai shaping, font glyphs, translated strings, and engine changes still need to be ported and tested against the WASM frontend.
+6. **Mobile browser test and deployment:** pending until the WASM build and Thai port are ready.
+
+The existing Monster Quest source, assets, and `database/*.json` are preserved on this feature branch and on `main`.
 
 ## Legal and distribution notes
 
-- The upstream WebAssembly repository does not declare a license in its GitHub repository metadata. Obtain permission or clarification from its maintainers before redistributing or publishing a derivative bundle.
-- Do not commit or host commercial Pokémon ROM files. A user must supply their own legally obtained game copy where required.
+- The upstream WebAssembly repository does not declare a license in its GitHub repository metadata. Clarify redistribution and derivative-work permissions with the maintainers before publishing a bundled build.
+- Do not commit or host commercial Pokémon ROM files. A user must supply their own legally obtained compatible game copy where required.
 - Pokémon names, characters, artwork, music, and related marks belong to their respective rights holders.
