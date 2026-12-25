@@ -41,6 +41,20 @@ Important compatibility issue: the Thai project's `rom/` submodule is based on i
 
 Translation project usage and build notes are documented at https://github.com/kijtiaskp/pokeemerald-th. It requires a user-owned compatible Emerald ROM for its patcher workflow and does not distribute the ROM.
 
+### Thai port implementation checklist
+
+The translation repository's README identifies the following concrete components. These are the port targets; they have not yet been copied into the WASM engine:
+
+1. **Font assets and metrics:** generate Thai glyph sheets for all five game font variants, plus glyph-width data and character-map entries. Preserve the WASM engine's existing asset-generation conventions rather than overwriting generated assets blindly.
+2. **Thai shaping in the build preprocessor:** port the preprocessing rules for tone-mark placement above upper vowels, left-shifting glyphs such as ป/ฝ/ฟ/ฬ where needed, and splitting ำ into its component marks where the font layout requires it.
+3. **Runtime text renderer:** adapt the Thai project's `src/text.c` changes so zero-width vowels and tone marks are drawn over the preceding base glyph with transparent backgrounds. Check clipping, line wrapping, and all font variants.
+4. **Long text handling:** port the single-line marquee behavior from `src/text_marquee.c` and the battle HP-name display changes, then test dialogue, menus, battle messages, Pokédex, item descriptions, and save-name screens.
+5. **Translation pipeline:** bring over the extraction, validation, insertion, and string data tooling from `tools/src/`. Retain token/control-code validation, byte-length limits, and the project's line-breaking behavior; do not blindly replace the WASM fork's build scripts.
+6. **Save/data compatibility:** review the Thai project changes to Pokémon-name and related field lengths before porting. Verify save layout compatibility and preserve existing WASM save import/export behavior.
+7. **QA:** run the Thai project's emulator-driven test cases where practical, then add browser WASM screenshots and manual checks for the title screen, dialogue, party, summary, bag, Pokédex, and battles.
+
+The Thai source README reports about 16,300 translated strings, but also documents untranslated image-based UI, a Latin-only nickname keyboard, and other known limitations. These should remain visible in release notes rather than being described as a fully translated game.
+
 ## Automated build workflow
 
 The feature branch now includes `.github/workflows/pokemon-emerald-wasm-build.yml`. It checks out the repository with recursive submodules, installs the Linux compiler/linker and asset-build dependencies, runs `make wasm`, verifies that the browser server can return its frontend and WASM file, and uploads the generated WASM binary as a short-lived GitHub Actions artifact.
