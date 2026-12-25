@@ -56,6 +56,19 @@ jobs:
           cp patches/pokemon-emerald-cheats.css engine/pokeemerald-wasm/web/cheats.css
           cp patches/pokemon-emerald-cheats.js engine/pokeemerald-wasm/web/cheats.js
           python3 patches/pokemon-emerald-starter-palette-tune.py engine/pokeemerald-wasm/graphics/pokemon
+          # The upstream asset generator invokes one nested make per asset. Its
+          # child make must skip rebuilding tools/map sources already prepared by
+          # the parent `make wasm`; otherwise it recursively exhausts runner PIDs.
+          python3 - <<'PY'
+          from pathlib import Path
+          generator = Path("engine/pokeemerald-wasm/tools/generate_wasm_assets.py")
+          source = generator.read_text()
+          old = "['make', 'NODEP=1', 'SETUP_PREREQS=1', target]"
+          new = "['make', 'NODEP=1', 'SETUP_PREREQS=0', target]"
+          if old not in source:
+              raise SystemExit("Expected upstream asset-generator make invocation was not found")
+          generator.write_text(source.replace(old, new, 1))
+          PY
           python3 - <<'PY'
           from pathlib import Path
           page = Path("engine/pokeemerald-wasm/web/index.html")
