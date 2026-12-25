@@ -62,7 +62,7 @@ jobs:
           test -s build/wasm/pokeemerald.wasm
           ls -lh build/wasm/pokeemerald.wasm
 
-      - name: Check browser frontend is served
+      - name: Check browser frontend and mobile controls are served
         working-directory: engine/pokeemerald-wasm
         shell: bash
         run: |
@@ -77,6 +77,10 @@ jobs:
             sleep 1
           done
           grep -q 'id="screen"' /tmp/pokeemerald-index.html
+          grep -q '/web/mobile.css' /tmp/pokeemerald-index.html
+          grep -q '/web/mobile.js' /tmp/pokeemerald-index.html
+          curl --fail --silent --head http://127.0.0.1:8000/web/mobile.css
+          curl --fail --silent --head http://127.0.0.1:8000/web/mobile.js
           curl --fail --silent --head http://127.0.0.1:8000/build/wasm/pokeemerald.wasm
 
       - name: Upload WASM build artifact for inspection
