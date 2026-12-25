@@ -1,0 +1,135 @@
+(() => {
+  'use strict';
+  const shell = document.querySelector('.shell');
+  if (!shell || document.querySelector('#pokemon-cheat-toggle')) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #pokemon-cheat-toggle{position:absolute;z-index:12;top:12px;left:12px;border:1px solid #f8df83;border-radius:999px;background:#182c24eF;color:#fff4c2;padding:8px 13px;font-weight:800;font-size:13px}
+    #pokemon-cheat-panel{position:absolute;z-index:20;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 28px));max-height:min(78dvh,560px);overflow:auto;padding:16px;border:2px solid #e7c66a;border-radius:18px;background:#12251ff5;color:#fff8df;box-shadow:0 14px 50px #000b;font:14px system-ui,sans-serif}
+    #pokemon-cheat-panel[hidden]{display:none}
+    #pokemon-cheat-panel h2{margin:0 0 5px;font-size:20px}
+    #pokemon-cheat-panel p{margin:0 0 12px;color:#d5dfd3;font-size:12px;line-height:1.45}
+    #pokemon-cheat-panel .cheat-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    #pokemon-cheat-panel button{min-height:42px;border:1px solid #f3d783;border-radius:10px;background:#315344;color:#fff;font-weight:700;padding:8px}
+    #pokemon-cheat-panel button.primary{grid-column:1/-1;background:#9a6b24}
+    #pokemon-cheat-panel button.close{background:#263a33;border-color:#8ca89b}
+    #pokemon-cheat-result{display:block;min-height:20px;margin:10px 0;color:#b9f2c5;font-size:12px}
+    .shell:fullscreen #pokemon-cheat-toggle{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
+  `;
+  document.head.append(style);
+
+  const toggle = document.createElement('button');
+  toggle.id = 'pokemon-cheat-toggle';
+  toggle.type = 'button';
+  toggle.textContent = '⚙ โกงเกม';
+  toggle.setAttribute('aria-label', 'เปิดเมนูสูตรโกง');
+  shell.append(toggle);
+
+  const panel = document.createElement('section');
+  panel.id = 'pokemon-cheat-panel';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-modal', 'true');
+  panel.setAttribute('aria-label', 'เมนูสูตรโกง');
+  panel.innerHTML = `
+    <h2>เมนูสูตรโกง</h2>
+    <p>สูตรจะปรับข้อมูลในหน่วยความจำเกม ใช้เมนูบันทึกในเกมหลังเปิดสูตร เพื่อเก็บผลลงเซฟ</p>
+    <div class="cheat-actions">
+      <button data-cheat="money">เงินเต็ม 9,999</button>
+      <button data-cheat="balls">โปเกบอล 99 ลูก</button>
+      <button data-cheat="items">ไอเทมในกระเป๋าเต็ม</button>
+      <button data-cheat="speed2">เร่งเกม 2 เท่า</button>
+      <button data-cheat="speed4">เร่งเกม 4 เท่า</button>
+      <button data-cheat="speed1">ความเร็วปกติ</button>
+      <button class="close" data-cheat="close">ปิดเมนู</button>
+    </div>
+    <output id="pokemon-cheat-result" aria-live="polite"></output>
+  `;
+  shell.append(panel);
+  const result = panel.querySelector('#pokemon-cheat-result');
+
+  function views() {
+    const game = window.pokeemerald;
+    if (!game?.instance || !game?.memory) throw new Error('เกมยังโหลดไม่เสร็จ กรุณารอสักครู่');
+    const instance = game.instance;
+    const memory = game.memory;
+    const save1Global = instance.exports.gSaveBlock1Ptr;
+    const save2Global = instance.exports.gSaveBlock2Ptr;
+    if (!save1Global || !save2Global) throw new Error('ไม่พบข้อมูลเซฟของเกมในรุ่นนี้');
+    const dv = new DataView(memory.buffer);
+    const save1 = dv.getUint32(save1Global.value, true);
+    const save2 = dv.getUint32(save2Global.value, true);
+    if (!save1 || !save2 || save1 + 0x3d8c > memory.buffer.byteLength || save2 + 0x0f2c > memory.buffer.byteLength) {
+      throw new Error('ตำแหน่งข้อมูลเซฟไม่ถูกต้อง จึงยกเลิกสูตรเพื่อป้องกันเซฟเสีย');
+    }
+    const key = dv.getUint32(save2 + 0xac, true);
+    return { dv, save1, key };
+  }
+
+  function setCoins() {
+    const { dv, save1, key } = views();
+    dv.setUint16(save1 + 0x494, 9999 ^ (key & 0xffff), true);
+    return 'เพิ่มเงินเป็น 9,999 แล้ว';
+  }
+
+  function fillPocket(offset, count, maximum) {
+    const { dv, save1, key } = views();
+    for (let i = 0; i < count; i++) {
+      const slot = save1 + offset + i * 4;
+      const id = dv.getUint16(slot, true);
+      if (id !== 0) dv.setUint16(slot + 2, maximum ^ (key & 0xffff), true);
+    }
+  }
+
+  function setBalls() {
+    const { dv, save1, key } = views();
+    const offset = 0x5d8;
+    const count = 30;
+    let firstEmpty = -1;
+    for (let i = 0; i < count; i++) {
+      const slot = save1 + offset + i * 4;
+      const id = dv.getUint16(slot, true);
+      if (id === 4) {
+        dv.setUint16(slot + 2, 99 ^ (key & 0xffff), true);
+        return 'ตั้งโปเกบอลเป็น 99 ลูกแล้ว';
+      }
+      if (id === 0 && firstEmpty < 0) firstEmpty = slot;
+    }
+    if (firstEmpty < 0) throw new Error('ช่องกระเป๋าโปเกบอลเต็ม กรุณาเคลียร์ช่องก่อน');
+    dv.setUint16(firstEmpty, 4, true);
+    dv.setUint16(firstEmpty + 2, 99 ^ (key & 0xffff), true);
+    return 'เพิ่มโปเกบอล 99 ลูกแล้ว';
+  }
+
+  function apply(action) {
+    try {
+      if (action === 'close') { panel.hidden = true; return; }
+      if (action === 'money') result.textContent = setCoins();
+      else if (action === 'balls') result.textContent = setBalls();
+      else if (action === 'items') {
+        fillPocket(0x560, 30, 99);
+        fillPocket(0x5d8, 30, 99);
+        fillPocket(0x690, 64, 99);
+        fillPocket(0x790, 46, 999);
+        result.textContent = 'เพิ่มจำนวนไอเทมที่มีอยู่ในกระเป๋าแล้ว';
+      } else if (action === 'speed1' || action === 'speed2' || action === 'speed4') {
+        const value = action === 'speed1' ? 1 : action === 'speed2' ? 2 : 4;
+        const button = document.querySelector(`[data-speed="${value === 4 ? 2 : value}"]`);
+        if (button) { button.click(); if (value === 4) button.click(); }
+        result.textContent = `ปรับความเร็วเป็น ${value} เท่าแล้ว`;
+      }
+    } catch (error) {
+      result.textContent = error.message || String(error);
+    }
+  }
+
+  toggle.addEventListener('click', () => { panel.hidden = !panel.hidden; });
+  panel.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-cheat]');
+    if (button) apply(button.dataset.cheat);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') panel.hidden = true;
+  });
+})();

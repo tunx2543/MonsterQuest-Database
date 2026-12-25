@@ -1,0 +1,146 @@
+/* Mobile-first fullscreen layout for the Pokémon Emerald browser frontend. */
+:fullscreen {
+  background: #07120f !important;
+}
+.shell:fullscreen {
+  position: relative;
+  display: grid;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 0;
+  max-width: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  grid-template-areas: "display" "controls";
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0;
+  overflow: hidden;
+  align-content: stretch;
+}
+.shell:fullscreen .masthead,
+.shell:fullscreen .status,
+.shell:fullscreen .keys,
+.shell:fullscreen .speed-control,
+.shell:fullscreen .utility-controls {
+  display: none !important;
+}
+.shell:fullscreen .display-panel {
+  grid-area: display;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.shell:fullscreen #screen {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
+.shell:fullscreen .controls {
+  grid-area: controls;
+  position: absolute;
+  inset: auto 0 max(8px, env(safe-area-inset-bottom)) 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  width: 100%;
+  padding: 0 max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-right));
+  pointer-events: none;
+}
+.shell:fullscreen .dpad,
+.shell:fullscreen .face {
+  pointer-events: auto;
+  gap: 5px;
+  padding: 7px;
+  border-radius: 18px;
+  background: #06110e55;
+  backdrop-filter: blur(5px);
+}
+.shell:fullscreen .dpad {
+  grid-template-columns: repeat(3, clamp(34px, 8.5vw, 52px));
+  grid-template-rows: repeat(2, clamp(34px, 8.5vw, 52px));
+}
+.shell:fullscreen .face {
+  grid-template-columns: repeat(2, clamp(38px, 9vw, 54px));
+}
+.shell:fullscreen .controls button {
+  min-height: clamp(34px, 8.5vw, 52px);
+  padding: 0;
+  border: 1px solid #fff8;
+  background: #e6c65bd9;
+  box-shadow: 0 3px 0 #74501c, 0 2px 8px #0008;
+  font-size: clamp(12px, 2.8vw, 17px);
+  touch-action: none;
+}
+.shell:fullscreen .face [data-key="select"],
+.shell:fullscreen .face [data-key="start"] {
+  display: none;
+}
+.shell:fullscreen .face [data-key="a"],
+.shell:fullscreen .face [data-key="b"] {
+  border-radius: 50%;
+  width: clamp(40px, 9vw, 56px);
+  height: clamp(40px, 9vw, 56px);
+}
+#mobile-controls-toggle {
+  display: none;
+}
+.shell:fullscreen #mobile-controls-toggle {
+  display: block;
+  position: absolute;
+  z-index: 10;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  color: #fff;
+  background: #07120fb8;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+.shell:fullscreen.controls-hidden .controls {
+  opacity: 0;
+  pointer-events: none;
+}
+.shell:fullscreen.controls-hidden #mobile-controls-toggle {
+  opacity: .82;
+}
+@media (orientation: portrait) and (max-width: 900px) {
+  .shell:fullscreen .display-panel {
+    padding: 0;
+  }
+  .shell:fullscreen .controls {
+    padding-inline: 8px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .shell:fullscreen .dpad {
+    grid-template-columns: repeat(3, 34px);
+    grid-template-rows: repeat(2, 34px);
+  }
+  .shell:fullscreen .face [data-key="a"],
+  .shell:fullscreen .face [data-key="b"] {
+    width: 38px;
+    height: 38px;
+  }
+}
+/* Prevent page scrolling while using virtual controls in fullscreen. */
+html:has(.shell:fullscreen), body:has(.shell:fullscreen) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
