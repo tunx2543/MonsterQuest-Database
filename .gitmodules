@@ -1,0 +1,4 @@
+[submodule "engine/pokeemerald-wasm"]
+	path = engine/pokeemerald-wasm
+	url = https://github.com/tripplyons/pokeemerald-wasm.git
+	branch = master
