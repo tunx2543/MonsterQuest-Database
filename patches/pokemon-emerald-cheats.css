@@ -1,0 +1,9 @@
+/* Compact Thai cheat menu for the existing Pokémon Emerald WASM frontend. */
+#pokemon-cheat-toggle {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#pokemon-cheat-panel button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
