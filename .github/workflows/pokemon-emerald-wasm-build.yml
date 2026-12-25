@@ -47,7 +47,7 @@ jobs:
           path: |
             engine/pokeemerald-wasm/build/wasm/obj
             engine/pokeemerald-wasm/build/assets
-          key: ${{ runner.os }}-pokemon-emerald-${{ hashFiles('engine/pokeemerald-wasm/**') }}
+          key: ${{ runner.os }}-pokemon-emerald-${{ hashFiles('engine/pokeemerald-wasm/**', 'patches/pokemon-emerald-starter-palette-tune.py') }}
 
       - name: Apply mobile fullscreen frontend enhancements
         run: |
