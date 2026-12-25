@@ -10,6 +10,7 @@ on:
       - "engine/pokeemerald-wasm"
       - ".gitmodules"
       - "patches/pokemon-emerald-mobile.*"
+      - "patches/pokemon-emerald-cheats.*"
       - ".github/workflows/pokemon-emerald-wasm-build.yml"
 
 permissions:
