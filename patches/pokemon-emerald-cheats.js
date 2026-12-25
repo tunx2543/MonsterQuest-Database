@@ -39,7 +39,6 @@
       <button data-cheat="money">เงินเต็ม 9,999</button>
       <button data-cheat="balls">โปเกบอล 99 ลูก</button>
       <button data-cheat="items">ไอเทมในกระเป๋าเต็ม</button>
-      <button data-cheat="heal">ฟื้นฟูทีม (ใช้ไอเทมในกระเป๋าไม่ได้)</button>
       <button data-cheat="speed2">เร่งเกม 2 เท่า</button>
       <button data-cheat="speed4">เร่งเกม 4 เท่า</button>
       <button data-cheat="speed1">ความเร็วปกติ</button>
@@ -114,8 +113,6 @@
         fillPocket(0x690, 64, 99);
         fillPocket(0x790, 46, 999);
         result.textContent = 'เพิ่มจำนวนไอเทมที่มีอยู่ในกระเป๋าแล้ว';
-      } else if (action === 'heal') {
-        result.textContent = 'สูตรฟื้นฟูทีมยังไม่เปิดใช้ในรุ่นนี้ เพื่อไม่ให้แก้ข้อมูลโปเกมอนผิดตำแหน่ง';
       } else if (action === 'speed1' || action === 'speed2' || action === 'speed4') {
         const value = action === 'speed1' ? 1 : action === 'speed2' ? 2 : 4;
         const button = document.querySelector(`[data-speed="${value}"]`);
