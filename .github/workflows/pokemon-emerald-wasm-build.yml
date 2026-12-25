@@ -83,10 +83,12 @@ jobs:
           curl --fail --silent --head http://127.0.0.1:8000/web/mobile.js
           curl --fail --silent --head http://127.0.0.1:8000/build/wasm/pokeemerald.wasm
 
-      - name: Upload WASM build artifact for inspection
+      - name: Upload browser-ready build files for inspection
         uses: actions/upload-artifact@v4
         with:
-          name: pokemon-emerald-wasm-${{ github.sha }}
-          path: engine/pokeemerald-wasm/build/wasm/pokeemerald.wasm
+          name: pokemon-emerald-browser-${{ github.sha }}
+          path: |
+            engine/pokeemerald-wasm/web/
+            engine/pokeemerald-wasm/build/wasm/pokeemerald.wasm
           if-no-files-found: error
           retention-days: 7
