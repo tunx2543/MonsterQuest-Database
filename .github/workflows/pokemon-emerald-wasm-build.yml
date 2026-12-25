@@ -51,13 +51,15 @@ jobs:
         run: |
           cp patches/pokemon-emerald-mobile.css engine/pokeemerald-wasm/web/mobile.css
           cp patches/pokemon-emerald-mobile.js engine/pokeemerald-wasm/web/mobile.js
+          cp patches/pokemon-emerald-cheats.css engine/pokeemerald-wasm/web/cheats.css
+          cp patches/pokemon-emerald-cheats.js engine/pokeemerald-wasm/web/cheats.js
           python3 - <<'PY'
           from pathlib import Path
           page = Path("engine/pokeemerald-wasm/web/index.html")
           html = page.read_text()
           html = html.replace('width=device-width, initial-scale=1', 'width=device-width, initial-scale=1, viewport-fit=cover')
-          html = html.replace('</head>', '  <link rel="stylesheet" href="/web/mobile.css" />' + chr(10) + '</head>')
-          html = html.replace('</body>', '  <script src="/web/mobile.js"></script>' + chr(10) + '</body>')
+          html = html.replace('</head>', '  <link rel="stylesheet" href="/web/mobile.css" />' + chr(10) + '  <link rel="stylesheet" href="/web/cheats.css" />' + chr(10) + '</head>')
+          html = html.replace('</body>', '  <script src="/web/mobile.js"></script>' + chr(10) + '  <script src="/web/cheats.js"></script>' + chr(10) + '</body>')
           page.write_text(html)
           PY
 
@@ -88,8 +90,12 @@ jobs:
           grep -q 'id="screen"' /tmp/pokeemerald-index.html
           grep -q '/web/mobile.css' /tmp/pokeemerald-index.html
           grep -q '/web/mobile.js' /tmp/pokeemerald-index.html
+          grep -q '/web/cheats.css' /tmp/pokeemerald-index.html
+          grep -q '/web/cheats.js' /tmp/pokeemerald-index.html
           curl --fail --silent --head http://127.0.0.1:8000/web/mobile.css
           curl --fail --silent --head http://127.0.0.1:8000/web/mobile.js
+          curl --fail --silent --head http://127.0.0.1:8000/web/cheats.css
+          curl --fail --silent --head http://127.0.0.1:8000/web/cheats.js
           curl --fail --silent --head http://127.0.0.1:8000/build/wasm/pokeemerald.wasm
 
       - name: Upload browser-ready build files for inspection
