@@ -1,3 +1,4 @@
+# The mobile overlay is applied to the upstream frontend before compiling and packaging.
 name: Build Pokémon Emerald WebAssembly
 
 on:
