@@ -41,6 +41,12 @@ Important compatibility issue: the Thai project's `rom/` submodule is based on i
 
 Translation project usage and build notes are documented at https://github.com/kijtiaskp/pokeemerald-th. It requires a user-owned compatible Emerald ROM for its patcher workflow and does not distribute the ROM.
 
+## Automated build workflow
+
+The feature branch now includes `.github/workflows/pokemon-emerald-wasm-build.yml`. It checks out the repository with recursive submodules, installs the Linux compiler/linker and asset-build dependencies, runs `make wasm`, verifies that the browser server can return its frontend and WASM file, and uploads the generated WASM binary as a short-lived GitHub Actions artifact.
+
+The workflow runs on pushes affecting the engine submodule/workflow on this feature branch, and can also be started manually from the Actions tab. It is a build-verification workflow only: it does not replace the existing Pages deployment, publish a playable site, or bundle a Pokémon ROM. A successful workflow run is required before treating the WASM build as verified.
+
 ## Current migration status
 
 1. **Source reference added:** complete. The upstream WASM project is pinned as a Git submodule.
