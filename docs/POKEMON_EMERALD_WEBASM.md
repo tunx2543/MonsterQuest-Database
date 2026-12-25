@@ -77,3 +77,16 @@ The existing Monster Quest source, assets, and `database/*.json` are preserved o
 - The upstream WebAssembly repository does not declare a license in its GitHub repository metadata. Clarify redistribution and derivative-work permissions with the maintainers before publishing a bundled build.
 - Do not commit or host commercial Pokémon ROM files. A user must supply their own legally obtained compatible game copy where required.
 - Pokémon names, characters, artwork, music, and related marks belong to their respective rights holders.
+
+
+## Mobile fullscreen controls
+
+The feature branch now includes a frontend overlay in `patches/pokemon-emerald-mobile.css` and `patches/pokemon-emerald-mobile.js`. The build workflow copies these files into the checked-out WASM submodule and injects them into its browser page without modifying the upstream submodule commit.
+
+- Fullscreen mode gives the game canvas the available viewport and removes the masthead, status, keyboard hint, speed panel, and save controls from the play area.
+- Touch controls remain as compact translucent D-pad and A/B buttons near the lower screen edges; Start and Select are hidden from the main touch layout.
+- A small Thai-language toggle hides or restores the touch controls.
+- The page opts into safe-area insets and requests landscape orientation after fullscreen when the browser permits it. Devices that reject orientation locking still remain usable.
+- The standard fullscreen button remains the entry/exit control. Fullscreen behavior and touch placement still require real-device verification after a successful WASM build.
+
+This is a presentation patch only. It does not change game logic, include a Pokémon ROM, or mark the engine as deployed.
