@@ -8,6 +8,7 @@ on:
     paths:
       - "engine/pokeemerald-wasm"
       - ".gitmodules"
+      - "patches/pokemon-emerald-mobile.*"
       - ".github/workflows/pokemon-emerald-wasm-build.yml"
 
 permissions:
@@ -35,6 +36,20 @@ jobs:
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+
+      - name: Apply mobile fullscreen frontend enhancements
+        run: |
+          cp patches/pokemon-emerald-mobile.css engine/pokeemerald-wasm/web/mobile.css
+          cp patches/pokemon-emerald-mobile.js engine/pokeemerald-wasm/web/mobile.js
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("engine/pokeemerald-wasm/web/index.html")
+          html = page.read_text()
+          html = html.replace('width=device-width, initial-scale=1', 'width=device-width, initial-scale=1, viewport-fit=cover')
+          html = html.replace('</head>', '  <link rel="stylesheet" href="/web/mobile.css" />\\n</head>')
+          html = html.replace('</body>', '  <script src="/web/mobile.js"></script>\\n</body>')
+          page.write_text(html)
+          PY
 
       - name: Build Pokémon Emerald WebAssembly
         working-directory: engine/pokeemerald-wasm
