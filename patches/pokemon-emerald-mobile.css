@@ -141,3 +141,5 @@
 }
 
 /* Keep this patch in sync with the branch build workflow. */
+/* Avoid accidental browser page scrolling while using virtual controls. */
+html:has(.shell:fullscreen), body:has(.shell:fullscreen) { overflow: hidden; overscroll-behavior: none; }
