@@ -15,7 +15,7 @@ on:
       - ".github/workflows/pokemon-emerald-wasm-build.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pokemon-emerald-wasm-build
@@ -114,6 +114,36 @@ jobs:
           curl --fail --silent --head http://127.0.0.1:8000/web/cheats.js
           curl --fail --silent --head http://127.0.0.1:8000/build/wasm/pokeemerald.wasm
 
+      - name: Publish playable browser site to the same branch
+        working-directory: engine/pokeemerald-wasm
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SITE_DIR="../../pokemon-emerald-site"
+          mkdir -p "$SITE_DIR/build/wasm"
+          cp web/index.html "$SITE_DIR/index.html"
+          cp -R web "$SITE_DIR/web"
+          cp build/wasm/pokeemerald.wasm "$SITE_DIR/build/wasm/pokeemerald.wasm"
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("../../pokemon-emerald-site/index.html")
+          html = page.read_text()
+          html = html.replace('<html lang="en">', '<html lang="th">')
+          html = html.replace('<title>pokeemerald-wasm</title>', '<title>Monster Quest — Pokémon Emerald</title>')
+          page.write_text(html)
+          PY
+          cd ../..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pokemon-emerald-site
+          if git diff --cached --quiet; then
+            echo "Browser site is already up to date"
+          else
+            git commit -m "Publish playable Pokémon Emerald browser build"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
       - name: Upload browser-ready build files for inspection
         uses: actions/upload-artifact@v4
         with:
@@ -121,5 +151,6 @@ jobs:
           path: |
             engine/pokeemerald-wasm/web/
             engine/pokeemerald-wasm/build/wasm/pokeemerald.wasm
+            pokemon-emerald-site/
           if-no-files-found: error
           retention-days: 7
