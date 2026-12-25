@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: pokemon-emerald-wasm-build
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-wasm:
