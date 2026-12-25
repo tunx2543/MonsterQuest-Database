@@ -89,6 +89,16 @@ jobs:
           wasm-ld --version
           uv --version
           make wasm -j2
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          const bytes = fs.readFileSync('build/wasm/pokeemerald.wasm');
+          const module = new WebAssembly.Module(bytes);
+          const names = new Set(WebAssembly.Module.exports(module).map((entry) => entry.name));
+          for (const name of ['MonsterQuestSpawnPokemon', 'gSaveBlock1Ptr', 'gSaveBlock2Ptr']) {
+            if (!names.has(name)) throw new Error(`Required cheat export missing from WASM: ${name}`);
+          }
+          console.log('Verified cheat exports:', 'MonsterQuestSpawnPokemon', 'gSaveBlock1Ptr', 'gSaveBlock2Ptr');
+          JS
           test -s build/wasm/pokeemerald.wasm
           ls -lh build/wasm/pokeemerald.wasm
 
