@@ -82,7 +82,7 @@
   function setCoins() {
     const { dv, save1, key } = views();
     // Emerald stores money as an encrypted 32-bit value at SaveBlock1 + 0x490.
-    const coinsAddress = save1 + 0x490;
+    const coinsAddress = save1 + 0x494;
     dv.setUint32(coinsAddress, (9999 ^ key) >>> 0, true);
     const actualCoins = (dv.getUint32(coinsAddress, true) ^ key) >>> 0;
     if (actualCoins !== 9999) throw new Error('เขียนค่าเงินไม่สำเร็จ กรุณาลองใหม่');
