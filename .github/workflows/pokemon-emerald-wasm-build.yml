@@ -11,6 +11,7 @@ on:
       - ".gitmodules"
       - "patches/pokemon-emerald-mobile.*"
       - "patches/pokemon-emerald-cheats.*"
+      - "patches/monster-quest-cheats.c"
       - "patches/pokemon-emerald-starter-palette-tune.py"
       - ".github/workflows/pokemon-emerald-wasm-build.yml"
 
@@ -55,6 +56,7 @@ jobs:
           cp patches/pokemon-emerald-mobile.js engine/pokeemerald-wasm/web/mobile.js
           cp patches/pokemon-emerald-cheats.css engine/pokeemerald-wasm/web/cheats.css
           cp patches/pokemon-emerald-cheats.js engine/pokeemerald-wasm/web/cheats.js
+          cp patches/monster-quest-cheats.c engine/pokeemerald-wasm/src/monster_quest_cheats.c
           python3 patches/pokemon-emerald-starter-palette-tune.py engine/pokeemerald-wasm/graphics/pokemon
           # The upstream asset generator invokes one nested make per asset. Its
           # child make must skip rebuilding tools/map sources already prepared by
