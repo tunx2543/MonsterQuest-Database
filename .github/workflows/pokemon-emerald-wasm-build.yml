@@ -72,7 +72,7 @@ jobs:
           clang --version
           wasm-ld --version
           uv --version
-          make wasm -j"$(nproc)"
+          make wasm -j2
           test -s build/wasm/pokeemerald.wasm
           ls -lh build/wasm/pokeemerald.wasm
 
