@@ -90,3 +90,18 @@ The feature branch now includes a frontend overlay in `patches/pokemon-emerald-m
 - The standard fullscreen button remains the entry/exit control. Fullscreen behavior and touch placement still require real-device verification after a successful WASM build.
 
 This is a presentation patch only. It does not change game logic, include a Pokémon ROM, or mark the engine as deployed.
+
+
+## Thai in-game cheat menu
+
+The feature branch adds a browser-side cheat panel through `patches/pokemon-emerald-cheats.js` and `patches/pokemon-emerald-cheats.css`. The build workflow copies and injects these assets into the upstream browser frontend without editing the submodule.
+
+Available actions:
+- Set player money to 9,999.
+- Add or refill a stack of 99 Poké Balls.
+- Maximize quantities for items already present in the bag.
+- Set game speed to 1×, 2×, or 4× using the existing speed controls.
+
+The menu checks that the WASM save-block pointers and memory ranges are valid before writing. Cheat changes are made to live save-block memory; the player should use the game's own save function afterward. This is a browser overlay, not a server-side or anti-cheat bypass. It has not yet been runtime-tested against a successful WASM build, so do not treat the cheats as verified until the workflow passes and a real browser session confirms the save behavior.
+
+Starter artwork has not been altered in this change. Treecko, Torchic, and Mudkip remain the original Emerald designs; changing their sprite palettes or pixels requires editing the actual source sprite/palette assets and verifying the result in-game, rather than applying a blanket canvas filter that would recolor the entire game.
